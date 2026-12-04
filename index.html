@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)blob:https://www.workbuddy.cn/1b83df91-cde5-4f61-961c-15a6b90cf133 -->
+<html lang="zh-CN" data-page-node-id="towMcpi55Qx9zoTbonhPdO"><head data-page-node-id="xeebBjobMMPNCk9KwBLG9W"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script data-smartpage-injected="storage">(function(){
+try{
+  void window.localStorage;
+  void window.sessionStorage;
+}catch(e){
+  var QUOTA=5242880;
+  var TYPE="SMARTPAGE_STORAGE";
+  var CHANNEL="362427e4-21f3-4106-ae60-48f79cd99cdc";
+  function install(name, pairs, persist){
+    var data=Object.create(null);
+    var order=[];
+    if(pairs){
+      for(var i=0;i<pairs.length;i++){
+        var key=String(pairs[i][0]);
+        var value=String(pairs[i][1]);
+        if(!Object.prototype.hasOwnProperty.call(data,key)) order.push(key);
+        data[key]=value;
+      }
+    }
+    function bytes(){
+      var n=0;
+      for(var i=0;i<order.length;i++){
+        var key=order[i];
+        n+=(key.length+String(data[key]).length)*2;
+      }
+      return n;
+    }
+    function notify(op,key,value){
+      if(!persist||!parent||!parent.postMessage) return;
+      try{ parent.postMessage({type:TYPE,channelId:CHANNEL,area:'local',op:op,key:key,value:value},'*'); }catch(err){}
+    }
+    var api={
+      getItem:function(k){ k=String(k); return Object.prototype.hasOwnProperty.call(data,k)?data[k]:null; },
+      setItem:function(k,v){
+        k=String(k); v=String(v);
+        var had=Object.prototype.hasOwnProperty.call(data,k);
+        var old=data[k];
+        if(!had) order.push(k);
+        data[k]=v;
+        if(bytes()>QUOTA){
+          if(had){ data[k]=old; } else { delete data[k]; order.pop(); }
+          throw new DOMException('Storage quota exceeded','QuotaExceededError');
+        }
+        notify('set',k,v);
+      },
+      removeItem:function(k){
+        k=String(k);
+        if(!Object.prototype.hasOwnProperty.call(data,k)) return;
+        delete data[k];
+        order=order.filter(function(x){return x!==k;});
+        notify('remove',k);
+      },
+      clear:function(){ data=Object.create(null); order=[]; notify('clear'); },
+      key:function(i){ return i>=0&&i<order.length?order[i]:null; },
+      get length(){ return order.length; }
+    };
+    var storage=new Proxy(api,{
+      get:function(t,p){
+        if(p in t){ var v=t[p]; return typeof v==='function'?v.bind(t):v; }
+        return typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)?data[p]:undefined;
+      },
+      set:function(t,p,v){ t.setItem(String(p),v); return true; },
+      deleteProperty:function(t,p){ t.removeItem(String(p)); return true; },
+      has:function(t,p){ return (p in t)||(typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)); },
+      ownKeys:function(){ return order.slice(); },
+      getOwnPropertyDescriptor:function(t,p){
+        return typeof p==='string'&&Object.prototype.hasOwnProperty.call(data,p)
+          ? {value:data[p],writable:true,enumerable:true,configurable:true}
+          : undefined;
+      }
+    });
+    try{
+      Object.defineProperty(window,name,{value:storage,writable:false,configurable:false});
+    }catch(e2){
+      window[name]=storage;
+    }
+  }
+  install('localStorage', [], true);
+  install('sessionStorage', null, false);
+  try{ void document.cookie; }catch(cookieErr){
+    try{
+      Object.defineProperty(document,'cookie',{configurable:true,get:function(){return '';},set:function(){}});
+    }catch(e3){}
+  }
+}
+})();</script><style data-smartpage-injected="scrollbar">
+:root{
+  color-scheme:light dark;
+  --ai-page-scrollbar-track:transparent;
+  --ai-page-scrollbar-thumb:rgba(0,0,0,.32);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ai-page-scrollbar-track:rgb(16,16,20);
+    --ai-page-scrollbar-thumb:rgba(255,255,255,.32);
+  }
+}
+html,body,*{
+  scrollbar-width:thin!important;
+  scrollbar-color:transparent var(--ai-page-scrollbar-track)!important;
+}
+html:hover,body:hover,body:hover *{
+  scrollbar-color:var(--ai-page-scrollbar-thumb) var(--ai-page-scrollbar-track)!important;
+}
+*::-webkit-scrollbar{
+  width:12px!important;
+  height:12px!important;
+}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{
+  background:var(--ai-page-scrollbar-track)!important;
+}
+*::-webkit-scrollbar-thumb{
+  border:3px solid transparent!important;
+  border-radius:999px!important;
+  background-clip:padding-box!important;
+  background-color:transparent!important;
+}
+html:hover::-webkit-scrollbar-thumb,
+body:hover::-webkit-scrollbar-thumb,
+body:hover *::-webkit-scrollbar-thumb{
+  background-color:var(--ai-page-scrollbar-thumb)!important;
+}
+</style><script data-smartpage-injected="loader">(function(){
+var nonce='';
+try{var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);for(var i=0;i<bytes.length;i++)nonce+=bytes[i].toString(16).padStart(2,'0')}catch(e){nonce=Math.random().toString(36).slice(2)+Date.now()}
+var runtimeNonce='';try{runtimeNonce=(document.currentScript&&(document.currentScript.nonce||document.currentScript.getAttribute('nonce')))||''}catch(e){}
+var ready=function(){parent.postMessage({type:'SMARTPAGE_LOADER_READY',loaderNonce:nonce,href:location.href},'*')};
+// srcDoc 内错误上报：opaque origin 下宿主拿不到 iframe console / contentDocument，
+// 预览白屏时看不到病因。捕获阶段监听能抓到资源加载失败（img/script/link 等，
+// 这类 error 不冒泡但在捕获阶段可达）与脚本运行错误，经 postMessage 转发给宿主
+// 落盘。限流 20 条，防异常页面刷屏。
+var errCount=0;
+var reportErr=function(payload){
+  if(errCount>=20)return;errCount++;
+  payload.type='SMARTPAGE_PAGE_ERROR';payload.loaderNonce=nonce;
+  try{parent.postMessage(payload,'*')}catch(e){}
+};
+window.addEventListener('error',function(e){
+  var t=e&&(e.target||e.srcElement);
+  if(t&&t!==window&&t.nodeType===1){
+    reportErr({kind:'resource',tag:String(t.tagName||'').toLowerCase(),url:String(t.src||t.href||'').slice(0,500)});
+  }else{
+    reportErr({kind:'script',message:String((e&&e.message)||'').slice(0,500),source:String((e&&e.filename)||'').slice(0,500),lineno:(e&&e.lineno)||0,colno:(e&&e.colno)||0});
+  }
+},true);
+window.addEventListener('unhandledrejection',function(e){
+  var r=e&&e.reason;var msg=r&&r.message?r.message:r;
+  reportErr({kind:'rejection',message:String(msg||'').slice(0,500)});
+});
+var restoreTimer=0;
+// 宿主按「脚本执行前的源文档」生成绑定计划。静态页面走完整序列校验；已有 pnid
+// 的页面允许脚本追加无 pnid 的运行时节点，改按稳定 ID 绑定源码节点并保留当前
+// iframe/JS 状态。脚本节点仍无 pnid，编辑态只能交给 AI 修改。
+function bindDocument(nodes){
+  if(!Array.isArray(nodes)||nodes.length>500000)return 'invalid-plan';
+  var actual=[],stack=[document.documentElement];
+  while(stack.length){
+    var node=stack.pop();
+    if(node.nodeType===1&&(node.hasAttribute('data-smartpage-injected')||node.hasAttribute('data-dm-internal')))continue;
+    if(node.nodeType===1||node.nodeType===3)actual.push(node);
+    for(var i=node.childNodes.length-1;i>=0;i--)stack.push(node.childNodes[i]);
+  }
+  function invalid(spec,live,j){
+    if(!spec||typeof spec.id!=='string'||spec.id.length>200)return 'invalid-node:'+j;
+    if(spec.type==='element'){
+      if(!live||live.nodeType!==1)return 'type-element:'+j+':'+(live?live.nodeType:'missing');
+      if(typeof spec.tag!=='string'||spec.tag.length>100||live.nodeName.toLowerCase()!==spec.tag.toLowerCase())return 'tag:'+j;
+    }else if(spec.type==='text'){
+      if(!live||live.nodeType!==3)return 'type-text:'+j+':'+(live?live.nodeType:'missing');
+    }else return 'invalid-type:'+j;
+    return '';
+  }
+  var j,spec,live,reason='',mapped=[];
+  if(actual.length===nodes.length){
+    for(j=0;j<nodes.length;j++){
+      reason=invalid(nodes[j],actual[j],j);
+      if(reason)break;
+      mapped[j]=actual[j];
+    }
+    if(!reason)return applyBindings(nodes,mapped);
+  }else{
+    reason='count:'+actual.length+':'+nodes.length;
+  }
+
+  // 结构被脚本扩展时，仅在每个源码元素都仍带原 pnid 的情况下容忍额外节点。
+  // 任一源码元素缺失/替换就沿用严格校验错误，让宿主安全回退到重新加载。
+  var byId=Object.create(null),el,id,duplicate=false;
+  for(j=0;j<actual.length;j++){
+    el=actual[j];
+    if(el.nodeType!==1)continue;
+    id=el.getAttribute('data-page-node-id');
+    if(!id)continue;
+    if(byId[id]){duplicate=true;break}
+    byId[id]=el;
+  }
+  if(duplicate)return 'anchored:duplicate-id';
+  mapped=[];
+  var mappedById=Object.create(null);
+  for(j=0;j<nodes.length;j++){
+    spec=nodes[j];live=null;
+    if(spec&&spec.type==='element'){
+      live=byId[spec.id]||null;
+      if(!live&&typeof spec.parentElementId==='string'&&Number.isInteger(spec.elementIndex)&&spec.elementIndex>=0){
+        var elementParent=mappedById[spec.parentElementId];
+        if(elementParent){
+          var elementAt=0;
+          for(var n=0;n<elementParent.children.length;n++){
+            var elementChild=elementParent.children[n];
+            if(elementChild.hasAttribute('data-smartpage-injected')||elementChild.hasAttribute('data-dm-internal'))continue;
+            if(elementAt===spec.elementIndex){live=elementChild;break}
+            elementAt++;
+          }
+        }
+      }
+    }else if(spec&&spec.type==='text'){
+      var parent=typeof spec.parentElementId==='string'?mappedById[spec.parentElementId]:null;
+      if(parent&&Number.isInteger(spec.textIndex)&&spec.textIndex>=0){
+        var textAt=0;
+        for(var k=0;k<parent.childNodes.length;k++){
+          var child=parent.childNodes[k];
+          if(child.nodeType!==3)continue;
+          if(textAt===spec.textIndex){live=child;break}
+          textAt++;
+        }
+      }
+    }
+    var anchoredFailure=invalid(spec,live,j);
+    if(anchoredFailure)return Object.keys(mappedById).length?'anchored:'+anchoredFailure:reason;
+    if(spec.type==='element')mappedById[spec.id]=live;
+    mapped[j]=live;
+  }
+  return applyBindings(nodes,mapped);
+
+  function applyBindings(plan,bound){
+    var j,spec,live;
+    for(j=0;j<plan.length;j++){
+      spec=plan[j];live=bound[j];
+      if(spec.type==='element'){
+        live.setAttribute('data-page-node-id',spec.id);
+      }else if(spec.rawTextAncestor===null){
+        var prev=live.previousSibling;
+        if(!(prev&&prev.nodeType===8&&prev.nodeValue==='pnid:'+spec.id)){
+          live.parentNode.insertBefore(document.createComment('pnid:'+spec.id),live);
+        }
+      }
+    }
+    return 'ok';
+  }
+}
+function scrollTop(){return window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0}
+function restore(top){
+  if(restoreTimer)clearTimeout(restoreTimer);
+  var until=Date.now()+1200;
+  function attempt(){
+    window.scrollTo(0,top);
+    if(scrollTop()<top-1&&Date.now()<until)restoreTimer=setTimeout(attempt,50);
+    else restoreTimer=0
+  }
+  attempt()
+}
+window.addEventListener('message',function(e){
+  if(e.source!==parent||!e.data||typeof e.data!=='object')return;
+  var d=e.data;
+  if(d.type==='SMARTPAGE_REQUEST_READY'){ready();return}
+  if(d.type==='SMARTPAGE_BIND_DOCUMENT'&&typeof d.requestId==='string'&&d.requestId.length<=80){
+    var bound='error';try{bound=bindDocument(d.nodes)}catch(error){bound='error:'+String(error)}
+    parent.postMessage({type:'SMARTPAGE_DOCUMENT_BOUND',requestId:d.requestId,value:bound},'*');return
+  }
+  if(d.type==='SMARTPAGE_GET_SCROLL'&&typeof d.requestId==='string'&&d.requestId.length<=80){
+    parent.postMessage({type:'SMARTPAGE_SCROLL',requestId:d.requestId,scrollTop:scrollTop()},'*');return
+  }
+  if(d.type==='SMARTPAGE_RESTORE_SCROLL'&&typeof d.scrollTop==='number'&&Number.isFinite(d.scrollTop)&&d.scrollTop>=0&&d.scrollTop<=10000000){
+    restore(d.scrollTop);return
+  }
+  if(d.type!=='SMARTPAGE_INJECT_SCRIPT'||d.loaderNonce!==nonce||d.kind!=='dm'||typeof d.script!=='string'||d.script.length>2097152)return;
+  try{if(!document.querySelector('script[data-smartpage-injected="dm"]')){
+    var script=document.createElement('script');script.setAttribute('data-smartpage-injected','dm');if(runtimeNonce)script.setAttribute('nonce',runtimeNonce);
+    script.onerror=function(){parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:'script execution failed'},'*')};
+    script.textContent=d.script+"\n;parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:'"+nonce+"',kind:'dm',success:true},'*')";
+    document.head.appendChild(script)
+  }else{parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:'already injected'},'*')}
+  }catch(error){parent.postMessage({type:'SMARTPAGE_SCRIPT_INJECTED',loaderNonce:nonce,kind:'dm',success:false,error:String(error)},'*')}
+});
+// ─────────────────────── 画布缩放意图转发 ───────────────────────
+// opaque origin 下宿主拿不到本文档、wheel/keydown 又不跨 frame 冒泡，故缩放交互
+// 必须在 iframe 内捕获后经 postMessage 转发给宿主，由宿主统一施加**重排式 Page Zoom**
+// （对 iframe 元素设 CSS zoom 的档位缩放）。两类来源：
+// - Ctrl|⌘+滚轮（含触控板捏合，Chromium 合成为 ctrlKey 的 wheel）→ 逐档缩放；
+// - Ctrl|⌘ +/-/0 键盘 → 逐档缩放（0 复位）。
+// 必须 preventDefault：否则 Chromium 对本 iframe 施加默认 page zoom（与宿主共享
+// webContents，表现为整个客户端 UI 一起缩放）。
+function forwardZoom(payload){payload.loaderNonce=nonce;parent.postMessage(payload,'*')}
+addEventListener('wheel',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey||e.defaultPrevented)return;
+  e.preventDefault();e.stopPropagation();
+  forwardZoom({type:'SMARTPAGE_CANVAS_ZOOM',kind:'wheel',deltaY:e.deltaY,ctrlKey:!!e.ctrlKey,metaKey:!!e.metaKey})
+},{capture:true,passive:false});
+addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  var k=e.key;
+  if(k!=='='&&k!=='+'&&k!=='-'&&k!=='_'&&k!=='0')return;
+  e.preventDefault();e.stopPropagation();
+  forwardZoom({type:'SMARTPAGE_CANVAS_ZOOM',kind:'key',key:k})
+},true);
+ready();setTimeout(ready,50);setTimeout(ready,150);setTimeout(ready,500)
+})();</script><script data-smartpage-injected="interceptor">(function(){
+window.__wbEditMode=false;
+window.__wbSetEditMode=function(v){window.__wbEditMode=!!v;};
+// 禁用 Service Worker：预览是临时渲染环境，用户 HTML 里的 SW 只会带来危害——
+// 典型如 SW activate 后 postMessage(SW_UPDATED) 让页面 location.reload()，
+// 而重载又重新注册 SW，形成无限重载循环，几十毫秒内拖垮共享的宿主渲染进程
+// （srcDoc iframe 无独立进程），表现为白屏崩溃 killed exitCode=3。
+// 用一个 register 恒 reject 的桩替换：用户代码普遍带 .catch 兜底，静默失败即可，
+// 不影响页面内容渲染（SW 只管离线缓存）。用 try/catch 包裹：navigator.serviceWorker
+// 是只读属性，defineProperty 在个别环境可能抛错，失败也不应中断后续拦截脚本。
+try{
+  var _swReject=function(){return Promise.reject(new Error('ServiceWorker disabled in preview'));};
+  var _swStub={register:_swReject,getRegistration:function(){return Promise.resolve(undefined);},getRegistrations:function(){return Promise.resolve([]);},ready:new Promise(function(){}),addEventListener:function(){},removeEventListener:function(){}};
+  Object.defineProperty(navigator,'serviceWorker',{value:_swStub,configurable:true});
+}catch(e){}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');
+  if(!a||!a.getAttribute('href'))return;
+  if(window.__wbEditMode)return;
+  if(a.target==='_blank'||a.target==='_top')return;
+  var raw=a.getAttribute('href');
+  if(raw.charAt(0)==='#'){
+    e.preventDefault();
+    // srcDoc 的 base 指向资源目录；直接改当前文档 hash，避免跳离预览。
+    // 由浏览器触发 hashchange 并维护前进/后退，不另行模拟事件或历史。
+    location.hash=raw;
+    var id=raw.slice(1);
+    try{id=decodeURIComponent(id);}catch(_){}
+    if(id){
+      var el=document.getElementById(id);
+      if(el)el.scrollIntoView({behavior:'smooth'});
+    }else{
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    return;
+  }
+  var h=a.href;
+  // 内部 SPA 子页面导航：/static-html/ 下或 file:// 的 .html/.htm，交给宿主换 srcDoc。
+  if(/\.html?$/i.test(h)&&(h.indexOf('/static-html/')!==-1||h.startsWith('file://'))){
+    e.preventDefault();e.stopPropagation();
+    parent.postMessage({type:'ai-page-html-editor-navigate',href:h},'*');
+    return;
+  }
+  // 其余 http(s) 外部链接（含跳到别的域名的 .html）：iframe 自身导航会被宿主 CSP
+  // frame-src 拦截变白屏（#132087），改交给宿主用系统浏览器打开。
+  if(/^https?:\/\//i.test(h)){
+    e.preventDefault();e.stopPropagation();
+    parent.postMessage({type:'ai-page-html-editor-open-external',href:h},'*');
+  }
+},true);
+var origFetch=window.fetch;
+window.fetch=function(){
+  var url=arguments[0];
+  if(typeof url==='string'&&/\.html?(\?|$)/i.test(url)){
+    var fullUrl=url;
+    try{fullUrl=new URL(url,document.baseURI).href}catch(e){}
+    parent.postMessage({type:'ai-page-html-editor-spa-subpage',href:fullUrl},'*');
+  }
+  return origFetch.apply(this,arguments);
+};
+})();</script><script data-smartpage-injected="find">(function(){
+if(window.__wbFindInstalled)return;window.__wbFindInstalled=true;
+// 与查找无关的注入节点、以及无法被 Highlight API 覆盖/无法滚动定位的替换元素，
+// 一律排除（同 dom-search.ts 的 EXCLUDED），避免命中计数虚高且不可跳转。
+var EXCLUDED='script,style,template,noscript,iframe,canvas,svg,textarea,select,option,optgroup,datalist,progress,meter,video,audio,object,embed,[data-dm-internal],[data-smartpage-injected],[data-html-find-ignore]';
+var BLOCK=/^(block|flex|grid|table|table-row|table-cell|list-item|flow-root)/;
+var ranges=[];var current=-1;var query='';var matchCase=false;
+var allName='wb-html-find';var curName='wb-html-find-current';var sheet=null;var rehTimer=0;
+
+function supports(){
+  try{return !!(window.CSS&&window.CSS.highlights&&window.Highlight&&window.CSSStyleSheet&&('adoptedStyleSheets' in document))}catch(e){return false}
+}
+function ensureSheet(){
+  if(sheet)return;
+  sheet=new window.CSSStyleSheet();
+  // 高亮配色跟随宿主主题变量；取不到时回退到温和的黄色。
+  var cs=getComputedStyle(document.documentElement);
+  var soft=(cs.getPropertyValue('--wb-warning-soft')||'').trim()||'rgba(255,213,79,0.4)';
+  var strong=(cs.getPropertyValue('--wb-warning')||'').trim()||'#ffb300';
+  var fg=(cs.getPropertyValue('--wb-color-text-primary')||'').trim()||'inherit';
+  sheet.replaceSync('::highlight('+allName+'){background-color:'+soft+';color:'+fg+';}::highlight('+curName+'){background-color:'+strong+';color:'+fg+';}');
+  document.adoptedStyleSheets=document.adoptedStyleSheets.concat([sheet]);
+}
+function paint(){
+  if(!supports())return;
+  ensureSheet();
+  var reg=window.CSS.highlights;
+  var all=new window.Highlight();
+  for(var i=0;i<ranges.length;i++)all.add(ranges[i]);
+  reg.set(allName,all);
+  reg.set(curName,ranges[current]?new window.Highlight(ranges[current]):new window.Highlight());
+}
+function clearPaint(){
+  try{if(window.CSS&&window.CSS.highlights){window.CSS.highlights.delete(allName);window.CSS.highlights.delete(curName)}}catch(e){}
+}
+// 收集可见文本节点、按块级边界切段，段内正则匹配建 Range（移植 dom-search.findHtmlRanges）。
+function compute(){
+  ranges=[];
+  if(!query||!document.body)return;
+  var runs=[];var run={text:'',parts:[]};
+  function flush(){if(run.text)runs.push(run);run={text:'',parts:[]}}
+  var stack=[{node:document.body}];
+  while(stack.length){
+    var entry=stack.pop();
+    if(entry.exit){flush();continue}
+    var node=entry.node;
+    if(node.nodeType===3){
+      var t=node;var pe=t.parentElement;
+      if(t.data&&pe&&getComputedStyle(pe).visibility==='visible'){run.parts.push({node:t,start:run.text.length});run.text+=t.data}
+      continue;
+    }
+    if(node.nodeType!==1)continue;
+    var el=node;var st=getComputedStyle(el);
+    if((el.matches&&el.matches(EXCLUDED))||st.display==='none'||st.contentVisibility==='hidden')continue;
+    if(el.tagName==='BR'){flush();continue}
+    var block=BLOCK.test(st.display);
+    if(block){flush();stack.push({node:node,exit:true})}
+    for(var i=node.childNodes.length-1;i>=0;i--)stack.push({node:node.childNodes[i]});
+  }
+  flush();
+  var esc=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  var flags=matchCase?'gu':'giu';
+  var re;try{re=new RegExp(esc,flags)}catch(e){return}
+  for(var r=0;r<runs.length;r++){
+    var item=runs[r];re.lastIndex=0;var m;var pi=0;
+    while((m=re.exec(item.text))){
+      if(m[0]===''){re.lastIndex++;continue}
+      var s=m.index;var e=s+m[0].length;
+      while(pi+1<item.parts.length&&item.parts[pi+1].start<=s)pi++;
+      var first=item.parts[pi];var li=pi;
+      while(li+1<item.parts.length&&item.parts[li+1].start<e)li++;
+      var last=item.parts[li];
+      try{
+        var rg=document.createRange();
+        rg.setStart(first.node,s-first.start);
+        rg.setEnd(last.node,e-last.start);
+        ranges.push(rg);
+      }catch(err){}
+    }
+  }
+}
+// Chrome 原生页内查找会在命中 closed <details> 正文时自动展开。CSS Highlight 只负责
+// 绘制 Range，不会揭示折叠内容，故在定位当前项时显式打开阻挡它的 details 祖先。
+// 命中 details 的首个直接 <summary> 时无需展开；嵌套场景按外→内依次打开。
+function revealDetails(range){
+  if(!range)return;
+  var origin=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;
+  var el=origin;var closed=[];
+  while(el){
+    if(el.tagName==='DETAILS'&&!el.open){
+      var direct=origin;
+      while(direct&&direct.parentElement!==el)direct=direct.parentElement;
+      var firstSummary=null;var children=el.children;
+      for(var i=0;i<children.length;i++){if(children[i].tagName==='SUMMARY'){firstSummary=children[i];break}}
+      if(!firstSummary||direct!==firstSummary)closed.push(el);
+    }
+    el=el.parentElement;
+  }
+  for(var j=closed.length-1;j>=0;j--)closed[j].open=true;
+}
+// 把当前匹配滚动进视口中央，逐层处理可滚动祖先（移植 dom-search.scrollHtmlRange）。
+function scrollTo(range){
+  if(!range||!range.getBoundingClientRect)return;
+  var el=range.startContainer.parentElement;
+  while(el){
+    var st=getComputedStyle(el);
+    var root=el===document.scrollingElement;
+    if(root||/(auto|scroll|overlay)/.test(st.overflowY+' '+st.overflowX)){
+      var hit=range.getBoundingClientRect();
+      var box=root?{top:0,left:0,bottom:window.innerHeight,right:window.innerWidth}:el.getBoundingClientRect();
+      var dy=(hit.top<box.top||hit.bottom>box.bottom)?hit.top-box.top-(box.bottom-box.top)/2:0;
+      var dx=(hit.left<box.left||hit.right>box.right)?hit.left-box.left-(box.right-box.left)/2:0;
+      if(dy||dx){if(root)window.scrollBy({top:dy,left:dx,behavior:'instant'});else el.scrollBy({top:dy,left:dx,behavior:'instant'})}
+    }
+    el=el.parentElement;
+  }
+}
+function post(failed){
+  parent.postMessage({type:'SMARTPAGE_FIND_RESULT',total:ranges.length,current:current,failed:!!failed},'*');
+}
+function runQuery(keepCurrent){
+  var prev=ranges[current];
+  try{compute()}catch(e){ranges=[];current=-1;clearPaint();post(true);return}
+  if(!ranges.length){current=-1;clearPaint();post(false);return}
+  var retained=-1;
+  if(keepCurrent&&prev){
+    for(var i=0;i<ranges.length;i++){
+      var rg=ranges[i];
+      if(rg.startContainer===prev.startContainer&&rg.startOffset===prev.startOffset&&rg.endContainer===prev.endContainer&&rg.endOffset===prev.endOffset){retained=i;break}
+    }
+  }
+  current=retained>=0?retained:0;
+  // 首次命中或当前 Range 已失效而重新选中时才自动揭示。内容变化的保序重算
+  // （尤其用户手动收起当前 details 触发的 open 属性变化）不得再次强制展开。
+  if(retained<0)revealDetails(ranges[current]);
+  paint();
+  if(retained<0)scrollTo(ranges[current]);
+  post(false);
+}
+function navigate(dir){
+  if(!ranges.length)return;
+  current=(current+dir+ranges.length)%ranges.length;
+  revealDetails(ranges[current]);
+  paint();scrollTo(ranges[current]);post(false);
+}
+function clearAll(){ranges=[];current=-1;query='';clearPaint();}
+// 内容变化后（AI 编辑 / 页面脚本渲染）重算，150ms 去抖。
+var mo=new MutationObserver(function(){
+  if(!query)return;
+  if(rehTimer)clearTimeout(rehTimer);
+  rehTimer=setTimeout(function(){rehTimer=0;runQuery(true)},150);
+});
+try{mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','open']})}catch(e){}
+
+window.addEventListener('message',function(e){
+  if(e.source!==parent||!e.data||typeof e.data!=='object')return;
+  var d=e.data;
+  if(d.type==='SMARTPAGE_FIND_QUERY'){
+    query=typeof d.query==='string'?d.query:'';
+    matchCase=!!d.matchCase;
+    if(!query){clearAll();post(false);return}
+    runQuery(false);
+  }else if(d.type==='SMARTPAGE_FIND_NAV'){
+    navigate(d.direction<0?-1:1);
+  }else if(d.type==='SMARTPAGE_FIND_CLEAR'){
+    clearAll();
+  }else if(d.type==='SMARTPAGE_FIND_REQUEST_READY'){
+    // 宿主主动询问：立即回一发就绪，弥补错过广播窗口的时序。
+    ready();
+  }
+},false);
+
+// iframe 内 ⌘/Ctrl+F：opaque origin 下宿主无法在本 window 挂 keydown，故在此捕获并
+// 转发宿主打开查找栏（宿主收 FIND_HOTKEY）。必须 preventDefault 掉浏览器原生查找。
+addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+  if(e.key!=='f'&&e.key!=='F')return;
+  e.preventDefault();e.stopPropagation();
+  parent.postMessage({type:'SMARTPAGE_FIND_HOTKEY'},'*')
+},true);
+
+// 广播就绪：宿主据此判定「查找可用」（含 Highlight API 支持性）。srcDoc 重写会重建
+// 文档、本脚本随之重跑，故多次广播覆盖宿主晚挂监听的情况。
+function ready(){parent.postMessage({type:'SMARTPAGE_FIND_READY',supported:supports()},'*')}
+ready();setTimeout(ready,150);setTimeout(ready,500);
+})();</script><!--pnid:iKxzjapFrkh1hp2OZ8vYXE-->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="ydVAagSyo2AS7YQsFcEkeT"><!--pnid:j2NLcL1cHbwa6109G2NRtR-->
+<title>尊贵的金蝶VIP客户报价</title><!--pnid:JnDgiOmFUPZFGbuOHk3lOQ-->
+<style>
+  :root{
+    --brand:#2563eb;
+    --brand-dark:#1e3a8a;
+    --brand-light:#eff6ff;
+    --ink:#0f172a;
+    --ink-2:#475569;
+    --ink-3:#94a3b8;
+    --line:#e2e8f0;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --good:#15803d;
+    --good-bg:#f0fdf4;
+    --warn:#b45309;
+    --warn-bg:#fffbeb;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;}
+
+  /* ---------- 头部 ---------- */
+  header{
+    background:linear-gradient(120deg,#0f2557 0%,#1d4ed8 100%);
+    border-radius:var(--radius);
+    padding:24px 28px;
+    color:#fff;
+    box-shadow:0 10px 24px -12px rgba(15,37,87,.7);
+  }
+  header h1{margin:0 0 8px;font-size:22px;letter-spacing:.3px;}
+  header h1.main-title{color:#fff;font-weight:700;}
+  /* 大标题可编辑：悬停微提示，聚焦无外框，回车即完成 */
+  header h1.main-title[contenteditable]{outline:none;cursor:text;}
+  header h1.main-title[contenteditable]:hover{opacity:.9;}
+  header h1.main-title[contenteditable]:focus{opacity:1;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:5px;}
+  /* 客户名称：手输部分，深蓝底上用醒目金色标识 */
+  header h1.main-title .customer-name{
+    color:#fde047;font-weight:800;
+    outline:none;cursor:text;min-width:2px;display:inline-block;
+    border-bottom:1px dashed rgba(253,224,71,.45);padding:0 2px;
+  }
+  header h1.main-title .customer-name:focus{border-bottom-color:rgba(253,224,71,.9);}
+  header h1.main-title .customer-name:empty::before{content:attr(data-ph);opacity:.5;font-weight:500;}
+  header p{margin:0;font-size:13.5px;color:#c7dbff;}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-top:18px;
+    box-shadow:0 1px 3px rgba(15,23,42,.04);
+  }
+  .card h2{
+    margin:0 0 18px;font-size:15px;color:var(--brand-dark);
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h2::before{
+    content:"";width:4px;height:15px;border-radius:2px;background:var(--brand);
+  }
+
+  /* ---------- 参数区 ---------- */
+  /* 字段宽度按内容自适应，一行排布 */
+  .grid-params{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 18px;
+    align-items:end;
+  }
+  .grid-params .field{flex:0 0 auto;}
+  .grid-params .field:nth-child(1){width:225px;}
+  .grid-params .field:nth-child(3){width:115px;}
+  .grid-params .field:nth-child(4){width:115px;}
+  /* 年费字段宽度由 JS 按金额内容自适应（见 syncPriceWidth），不设固定宽度 */
+  /* 产品模块宽度按内容长度分档（JS 动态设置 data-w） */
+  .grid-params .field[data-w="140"]{width:115px;}
+  .grid-params .field[data-w="210"]{width:210px;}
+  .grid-params .field[data-w="290"]{width:300px;}
+  /* 窄屏时自动折行，避免挤压 */
+  @media (max-width:900px){
+    .grid-params{gap:14px 16px;}
+  }
+  .field label{
+    display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;font-weight:600;
+  }
+  .field .unit{color:var(--ink-3);font-weight:400;font-size:11.5px;}
+  /* 年费金额加粗 */
+  #unitPrice{font-weight:800;color:var(--brand-dark);font-size:16px;}
+  input[type=text],input[type=date]{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+    font-size:15px;font-family:inherit;color:var(--ink);
+    background:#fbfdff;transition:.15s;
+    font-variant-numeric:tabular-nums;
+  }
+  #expiryDate{font-weight:600;color:var(--brand-dark);}
+  .date-wrap{position:relative;}
+  .date-wrap input[type=date]{padding-right:40px;}
+  .date-wrap input[type=date]::-webkit-calendar-picker-indicator{margin-right:18px;opacity:.7;cursor:pointer;}
+  .date-clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;line-height:16px;padding:0;border:none;border-radius:50%;
+    background:#e2e8f0;color:#64748b;font-size:11px;cursor:pointer;
+  }
+  .date-clear:hover{background:#cbd5e1;color:var(--ink);}
+  /* 打印/导出专用：金蝶软件到期日纯文字副本，屏幕上隐藏 */
+  .expiry-print-line{display:none;}
+  input[type=text]:focus,input[type=date]:focus{
+    outline:none;border-color:var(--brand);background:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  input.err{border-color:#dc2626;background:#fef2f2;}
+
+  /* 下拉框 */
+  select{
+    width:100%;padding:10px 34px 10px 12px;
+    border:1px solid var(--line);border-radius:9px;
+    font-size:15px;font-family:inherit;color:var(--ink);font-weight:600;
+    background:#fbfdff;transition:.15s;cursor:pointer;
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232563eb' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 13px center;
+  }
+  select:hover{border-color:#bfdbfe;background-color:#fff;}
+  select:focus{
+    outline:none;border-color:var(--brand);background-color:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+
+  /* 标题输入 */
+  .title-input{font-weight:700;color:var(--brand-dark);font-size:15px;width:100%;border:none;border-bottom:1px dashed var(--line);border-radius:0;background:transparent;padding:6px 2px;}
+  .title-input:focus{box-shadow:none;border-bottom-color:var(--brand);}
+
+  /* ---------- 表格 ---------- */
+  .tbl-scroll{overflow-x:visible;}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;min-width:0;table-layout:fixed;}
+  thead th{
+    background:var(--brand-light);
+    color:var(--brand-dark);
+    font-weight:700;font-size:14.5px;
+    padding:8px 11px;text-align:right;white-space:nowrap;
+    border-bottom:1px solid #dbeafe;
+  }
+  thead th:first-child{text-align:left;border-radius:9px 0 0 0;}
+  thead th:last-child{text-align:center;border-radius:0 9px 0 0;}
+  tbody td{
+    padding:7px 11px;text-align:right;border-bottom:1px solid var(--line);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  tbody td:first-child{text-align:left;}
+  tbody tr:hover td{background:#fafcff;}
+  tbody tr:last-child td{border-bottom:none;}
+
+  /* 全表居中：表头与单元格一律居中 */
+  thead th{text-align:center;}
+  tbody td{text-align:center;}
+  thead th:first-child{text-align:center;}
+  tbody td:first-child{text-align:center;}
+
+  /* 操作列：表头与按钮都居中 */
+  th.col-op{text-align:center!important;padding:11px 0;}
+  td.col-op{text-align:center;padding-left:0;padding-right:0;}
+
+  .del-btn{
+    border:none;background:transparent;color:var(--ink-3);cursor:pointer;
+    font-size:15px;line-height:1;padding:5px 8px;border-radius:6px;transition:.15s;
+  }
+  .del-btn:hover{color:#dc2626;background:#fef2f2;}
+
+  /* 折扣单元格：纯文本展示 */
+  .cell-discount{text-align:center;}
+  .cell-service{text-align:center;}
+  .service-input{
+    width:100%;max-width:100%;padding:11px 8px;border:1px solid var(--line);border-radius:9px;
+    font-size:16px;font-family:inherit;color:var(--brand-dark);background:#fbfdff;
+    text-align:center;font-weight:600;font-variant-numeric:tabular-nums;transition:width .15s,border-color .15s,background .15s,box-shadow .15s;
+  }
+  .service-input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .disc-text{font-weight:700;color:var(--brand-dark);font-variant-numeric:tabular-nums;}
+
+  .cell-period{white-space:nowrap;}
+  .period-text{font-weight:700;color:var(--ink);}
+  .num-price{font-weight:700;color:var(--brand-dark);font-variant-numeric:tabular-nums;}
+  .num-final{display:block;font-weight:800;color:var(--good);font-size:17px;padding-right:2px;font-variant-numeric:tabular-nums;line-height:1.2;}
+  .num-saved{display:block;color:#16a34a;font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.3;}
+
+  /* 最终价列：折后价减去满减 */
+  .cell-finalp{text-align:center;background:#eff6ff;}
+  /* 未显示具体特惠内容时，最终价列在屏幕上也隐藏 */
+  body.no-final .th-final,
+  body.no-final .cell-finalp{display:none;}
+  /* API接口：隐藏「软件原价」列 */
+  body.api-mode .th-orig,
+  body.api-mode .cell-orig{display:none;}
+  .num-finalp{display:block;font-weight:800;color:#1d4ed8;font-size:17px;padding-right:2px;font-variant-numeric:tabular-nums;line-height:1.2;}
+  .num-cut{display:block;color:#2563eb;font-size:12px;font-weight:500;white-space:nowrap;line-height:1.3;}
+  .num-none{color:var(--ink-3);}
+
+  /* 节日特惠列：点击弹出多选面板 */
+  .cell-promo{text-align:center;}
+  .promo-btn{
+    width:100%;max-width:180px;margin:0 auto;display:block;
+    padding:6px 22px 6px 8px;border:1px solid var(--line);border-radius:7px;
+    font-size:13px;font-family:inherit;color:var(--ink-3);font-weight:400;
+    background-color:#fff;cursor:pointer;text-align:center;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%232563eb' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 6px center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    transition:.15s;
+  }
+  .promo-btn:hover{border-color:var(--brand);color:var(--brand);}
+  .promo-btn.has-val{color:var(--ink);font-weight:600;}
+  .promo-btn:focus{
+    outline:none;border-color:var(--brand);background-color:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  /* 打印用的文字副本：屏幕隐藏 */
+  .promo-text{display:none;}
+
+  /* 表头标题下拉：融入表头样式 */
+  .promo-title-select{
+    width:100%;padding:2px 16px 2px 2px;border:1px dashed transparent;border-radius:5px;
+    font-family:inherit;font-size:inherit;font-weight:700;color:var(--brand-dark);
+    background-color:transparent;cursor:pointer;text-align:center;text-align-last:center;
+    appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 12 12'%3E%3Cpath fill='%231d4ed8' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 2px center;
+    transition:.15s;
+  }
+  .promo-title-select:hover{border-color:#bfdbfe;background-color:#fff;}
+  .promo-title-select:focus{
+    outline:none;border-style:solid;border-color:var(--brand);background-color:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  /* 表头标题的打印文字副本：屏幕隐藏 */
+  .promo-title-text{display:none;}
+
+  /* ---------- 移动端：自定义下拉选择面板（整行点选，触控区大） ---------- */
+  .pick-wrap{display:block;width:100%;position:relative;}
+  .pick-mask{
+    position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .pick-mask.show{display:flex;}
+  .pick-panel{
+    background:#fff;width:100%;max-width:560px;max-height:72vh;
+    border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;
+    animation:pickUp .18s ease;
+  }
+  @keyframes pickUp{from{transform:translateY(30%);opacity:.4;}to{transform:none;opacity:1;}}
+  .pick-head{
+    padding:15px 44px;text-align:center;font-weight:700;font-size:15.5px;
+    color:var(--brand-dark);border-bottom:1px solid var(--line);position:relative;flex:none;
+  }
+  .pick-x{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    border:none;background:transparent;color:var(--ink-3);cursor:pointer;
+    font-size:16px;line-height:1;padding:10px 12px;border-radius:8px;
+  }
+  .pick-x:active{color:var(--ink);background:#f1f5f9;}
+  .pick-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 16px;}
+  .pick-opt{
+    padding:16px 22px;font-size:16px;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    border-bottom:1px solid #f1f5f9;cursor:pointer;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pick-opt:last-child{border-bottom:none;}
+  .pick-opt:active{background:var(--brand-light);}
+  .pick-opt.on{color:var(--brand);font-weight:700;}
+  .pick-opt .tick{color:var(--brand);font-weight:800;font-size:16px;flex:none;}
+  /* ---------- 多选面板（节日特惠） ---------- */
+  .pick-mask.multi{align-items:center;justify-content:center;padding:20px;}
+  .pick-mask.multi .pick-panel{border-radius:14px;max-width:420px;max-height:80vh;}
+  .pick-mask.multi .pick-list{padding:4px 0 8px;}
+  .pick-opt .box{
+    flex:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:5px;
+    display:flex;align-items:center;justify-content:center;
+    color:transparent;font-size:13px;font-weight:800;transition:.12s;
+  }
+  .pick-opt.on .box{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .pick-foot{
+    display:flex;gap:10px;padding:10px 16px 16px;border-top:1px solid var(--line);flex:none;
+  }
+  .pick-foot button{flex:1;padding:11px 0;font-size:15px;}
+  /* 触屏设备：select 本体不响应点击（由包裹层打开自定义面板） */
+  @media (hover:none) and (pointer:coarse){
+    .pick-wrap select{pointer-events:none;}
+  }
+
+
+  /* ---------- 操作按钮 ---------- */
+  .row-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px;}
+  button{
+    font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    padding:10px 18px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);transition:.15s;
+  }
+  /* 复制文本 / 恢复默认：浅蓝底纹，与白色背景区分 */
+  #copy,#reset{
+    background:var(--brand-light);
+    border-color:#bfdbfe;color:var(--brand-dark);
+  }
+  #copy:hover,#reset:hover{
+    background:#dbeafe;border-color:var(--brand);color:var(--brand-dark);
+  }
+  /* 点我看价格：底纹加深一档 */
+  #copy{
+    background:#dbeafe;border-color:var(--brand);
+  }
+  #copy:hover{background:#bfdbfe;}
+  /* 电脑PDF 按钮与其他按钮保持同一底纹 */
+  #print{
+    background:var(--brand-light);
+    border-color:#bfdbfe;color:var(--brand-dark);
+  }
+  #print:hover{
+    background:#dbeafe;border-color:var(--brand);color:var(--brand-dark);
+  }
+  button:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light);}
+  button.primary{
+    background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 4px 12px -6px rgba(37,99,235,.8);
+  }
+  button.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;}
+  button.danger:hover{border-color:#dc2626;color:#dc2626;background:#fef2f2;}
+
+  footer{text-align:center;color:var(--ink-3);font-size:12px;margin-top:26px;line-height:1.9;}
+  footer .qr-row{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 12px;}
+  footer .qr-tip{
+    flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;color:#b45309;
+    letter-spacing:.2px;text-align:center;height:44px;
+  }
+  footer .qr-date{
+    flex:0 0 172px;width:172px;height:44px;
+    padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+    font-size:14px;font-family:inherit;color:var(--ink);background:#fbfdff;
+    font-variant-numeric:tabular-nums;box-sizing:border-box;
+  }
+  footer .qr-date:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  /* footer 日期框包进 date-wrap 以支持一键清除：留出按钮空间，日历图标左移 */
+  footer .date-wrap .qr-date{padding-right:40px;}
+  footer .date-wrap .qr-date::-webkit-calendar-picker-indicator{margin-right:18px;opacity:.7;cursor:pointer;}
+  footer .date-wrap .date-clear{right:6px;}
+  footer .qr-date-text{display:none;}
+  footer .qr{display:block;width:110px;height:110px;margin:0 auto 8px;border:1px solid #e5e7eb;border-radius:8px;padding:4px;background:#fff;}
+
+  /* ---------- 复制文本弹窗 ---------- */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(15,23,42,.45);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:14px;width:100%;max-width:520px;
+    box-shadow:0 24px 60px -18px rgba(15,23,42,.45);
+    display:flex;flex-direction:column;max-height:92vh;overflow:hidden;
+  }
+  .modal-head{
+    display:flex;align-items:center;justify-content:flex-end;
+    padding:0 8px;
+  }
+  .modal-head h3{display:none;}
+  .modal-x{
+    border:none;background:transparent;color:var(--ink-3);cursor:pointer;
+    font-size:15px;line-height:1;padding:3px 6px;border-radius:6px;
+  }
+  .modal-x:hover{color:var(--ink);background:#f1f5f9;}
+  .modal-body{
+    flex:1;min-height:300px;margin:0;overflow:auto;
+    padding:6px 22px 18px;color:var(--ink);background:#fbfdff;
+  }
+  .modal-body:focus{outline:none;box-shadow:none;}
+  .cp-title{font-size:21px;font-weight:700;margin:0 0 6px;text-align:center;color:#1d4ed8;}
+  /* 弹窗标题中的客户名称：琥珀金，蓝+琥珀金配色 */
+  .cp-title .cp-cust{color:#d97706;}
+  .cp-meta{font-size:14px;color:var(--ink);font-weight:700;margin:0 0 16px;text-align:left;}
+  .modal-body .cp-title{margin-bottom:14px;}
+  .cp-block{display:table;margin:0 auto;text-align:left;}
+  .cp-block .cp-table{margin-left:0;margin-right:0;}
+  .cp-block .cp-meta,.cp-block .cp-top-tip{padding-left:0;}
+  .cp-block.no-promo .cp-meta,.cp-block.no-promo .cp-top-tip{padding-left:0;}
+  .cp-table{
+    border-collapse:collapse;margin:0 auto;font-size:13.5px;
+    font-variant-numeric:tabular-nums;
+    table-layout:auto;width:auto;max-width:100%;
+  }
+  .cp-table th,.cp-table td{
+    padding:7px 10px;text-align:center;white-space:nowrap;
+  }
+  /* 没有节日特惠时列间距适度收窄，字段靠拢方便查看 */
+  .cp-table.no-promo-col th,.cp-table.no-promo-col td{
+    padding-left:11px;padding-right:11px;
+  }
+  /* 列少时适度加大单元格间距，表格更舒展舒服 */
+  .cp-table.cols-2 th,.cp-table.cols-2 td{padding-left:38px;padding-right:38px;padding-top:9px;padding-bottom:9px;}
+  .cp-table.cols-3 th,.cp-table.cols-3 td{padding-left:28px;padding-right:28px;padding-top:9px;padding-bottom:9px;}
+  .cp-table.cols-4 th,.cp-table.cols-4 td{padding-left:14px;padding-right:14px;}
+  .cp-table th{
+    font-weight:700;color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .cp-table td{border-bottom:1px solid #f1f5f9;}
+  .cp-table tr:last-child td{border-bottom:none;}
+  /* 折后价：绿色加粗放大 */
+  .cp-table td.cp-final{color:#16a34a;font-weight:800;font-size:16px;line-height:1.2;}
+  .cp-table td.cp-final .cp-saved{display:block;font-size:12.5px;font-weight:400;line-height:1.35;}
+  .cp-service{color:var(--brand-dark);font-weight:600;}
+  .cp-foot-tip{
+    margin:16px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:#b45309;
+  }
+  .cp-top-tip{
+    margin:0 0 12px;text-align:left;font-size:17px;font-weight:800;color:#dc2626;
+  }
+  /* 弹窗页脚：提示语 + 二维码 + 联系方式 */
+  .cp-foot{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    text-align:center;
+  }
+  .cp-foot .cp-foot-tip{margin:0 0 12px;}
+  .cp-foot .qr{display:block;width:80px;height:80px;margin:0 auto 8px;
+    border:1px solid #e5e7eb;border-radius:8px;padding:4px;background:#fff;}
+  .cp-foot .cp-foot-phone{font-size:12.5px;color:var(--ink-2);}
+  .cp-table td.cp-promo{color:var(--ink-2);font-size:12.5px;
+    white-space:normal;word-break:break-word;max-width:8em;line-height:1.4;}
+  /* 弹窗：最终价绿色加粗 */
+  .cp-table td.cp-final2{color:#1d4ed8;font-weight:800;font-size:15px;line-height:1.2;}
+  .cp-table td.cp-final2 .cp-saved{display:block;font-size:12px;font-weight:400;line-height:1.3;color:#2563eb;}
+  /* 手机端：缩小字号与间距，保证单行不拆字也不出滚动条 */
+  @media (max-width:560px){
+    .modal-body{padding:8px 10px;}
+    .cp-title{font-size:19.5px;}
+    .cp-meta{font-size:11px;margin-bottom:12px;}
+    .cp-table{font-size:11px;}
+    .cp-table th,.cp-table td{padding:6px 4px;}
+    /* 无节日特惠时 4 列，间距略放大但不出滚动条 */
+    .cp-table.no-promo-col th,.cp-table.no-promo-col td{padding-left:10px;padding-right:10px;}
+    .cp-table td.cp-final{font-size:13px;}
+    .cp-table td.cp-final .cp-saved{font-size:10px;}
+    .cp-foot{margin-top:12px;padding-top:10px;}
+    .cp-foot .qr{width:70px;height:70px;}
+    .cp-foot .cp-foot-phone{font-size:11.5px;}
+    .cp-foot-tip{font-size:12.5px;margin-top:12px;}
+    .cp-top-tip{font-size:11px;margin-bottom:10px;}
+  }
+  @media (max-width:340px){
+    .modal-body{padding:6px 4px;}
+    .cp-table{font-size:10.5px;}
+    .cp-table th,.cp-table td{padding:5px 3px;}
+    .cp-table.no-promo-col th,.cp-table.no-promo-col td{padding-left:7px;padding-right:7px;}
+    .cp-table td.cp-final{font-size:12.5px;}
+  }
+  .modal-foot{
+    display:flex;gap:10px;justify-content:flex-end;
+    padding:14px 18px;border-top:1px solid var(--line);
+  }
+
+  @media print{
+    /* 固定纸张与边距，配合下方紧凑布局保证内容全部在一页 A4 内 */
+    @page{size:A4;margin:8mm;}
+    /* 允许打印背景色与插图，否则深色标题栏的白字会看不见 */
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+    body{background:#fff;padding:0;font-size:13.5px;}
+    .row-actions, .del-btn{display:none!important;}
+    .modal-mask{display:none!important;}
+    /* 打印/导出时不体现「年费」这一项 */
+    .print-hide{display:none!important;}
+    /* 打印/导出时隐藏「操作」整列 */
+    .col-op{display:none!important;}
+    /* 节日特惠全部未选择时，整列隐藏 */
+    body.no-promo .th-promo,
+    body.no-promo .cell-promo{display:none!important;}
+    /* 节日特惠隐藏后，剩余 5 列重新分配宽度（购买年限/折扣/原价/折后价/最终价） */
+    body.no-promo #planTable th:nth-child(1){width:24%!important;}
+    body.no-promo #planTable th:nth-child(2){width:24%!important;}
+    body.no-promo #planTable th:nth-child(3){width:32%!important;}
+    body.no-promo #planTable th:nth-child(4){width:20%!important;}
+    /* 特惠列与最终价列都隐藏时，剩 4 列（购买年限/折扣/原价/折后价） */
+    body.no-promo.no-final #planTable th:nth-child(1){width:25%!important;}
+    body.no-promo.no-final #planTable th:nth-child(2){width:25%!important;}
+    body.no-promo.no-final #planTable th:nth-child(3){width:30%!important;}
+    body.no-promo.no-final #planTable th:nth-child(4){width:20%!important;}
+    /* 无具体特惠内容时，最终价列隐藏；有内容时 6 列宽度（购买年限/折扣/原价/折后价/节日特惠/最终价） */
+    body.no-final .th-final,
+    body.no-final .cell-finalp{display:none!important;}
+    body.has-final #planTable th:nth-child(1){width:12%!important;}
+    body.has-final #planTable th:nth-child(2){width:15%!important;}
+    body.has-final #planTable th:nth-child(3){width:18%!important;}
+    body.has-final #planTable th:nth-child(4){width:25%!important;}
+    body.has-final #planTable th:nth-child(5){width:12%!important;}
+    body.has-final #planTable th:nth-child(6){width:18%!important;}
+    /* 最终价隐藏但特惠列显示时，5 列宽度（购买年限/折扣/原价/折后价/节日特惠） */
+    body #planTable th:nth-child(1){width:14%!important;}
+    body #planTable th:nth-child(2){width:18%!important;}
+    body #planTable th:nth-child(3){width:22%!important;}
+    body #planTable th:nth-child(4){width:32%!important;}
+    body #planTable th:nth-child(5){width:14%!important;}
+    /* 打印/导出时产品信息强制同排一行（年费已隐藏，剩 4 项） */
+    /* 打印/导出：第一行 产品名称+产品模块，第二行 用户数+账套数，靠左，宽度自适应填满 */
+    .grid-params{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;justify-content:stretch!important;align-items:end!important;gap:12px 24px!important;}
+    .grid-params .field{width:100%!important;flex:none!important;}
+    .grid-params .field select{width:100%!important;}
+    /* API接口：打印/导出去掉用户数、账套数（产品信息只剩名称+模块一行） */
+    body.api-mode .field-users,
+    body.api-mode .field-accounts{display:none!important;}
+    /* 打印/导出：金蝶软件到期日以醒目红色加粗显示（与复制弹窗一致），无日期时不占位 */
+    .expiry-print-line:not(:empty){display:block!important;font-size:16.5px;font-weight:800;color:#dc2626;
+      letter-spacing:.5px;margin:4px 0 12px;text-align:left;padding-left:20px;}
+    select{padding-right:20px!important;font-size:14.5px!important;}
+    /* 打印时取消移动端的横向滑动与最小宽度，表格完整放进纸面 */
+    .tbl-scroll{overflow:visible!important;}
+    body #planTable{min-width:0!important;}
+    body #planTable td, body #planTable th{padding-left:6px!important;padding-right:6px!important;}
+    /* 全部服务费未填写时，打印/导出隐藏服务费列 */
+    body.no-service .th-service,
+    body.no-service .cell-service{display:none!important;}
+    /* 节日特惠在打印时显示为纯文字（select 由浏览器内部渲染、颜色不可控，改用文字副本） */
+    .promo-btn{display:none!important;}
+    .promo-text{display:block!important;font-size:13.5px;text-align:center;font-weight:400;
+      white-space:normal;line-height:1.4;}
+    /* 表头标题同样换成纯文字 */
+    .promo-title-select{display:none!important;}
+    .promo-title-text{display:inline!important;}
+    .card{box-shadow:none;break-inside:avoid;}
+    input{border:none!important;background:transparent!important;padding-left:0!important;}
+    header{box-shadow:none;background:#dbeafe!important;
+      /* 兜底：即使打印机不输出背景，深蓝字也不会消失 */
+      border:2px solid #1d4ed8;}
+    header h1{font-size:23px;margin:0;color:#0f2557!important;}
+    /* 打印/导出：客户名称用琥珀金（与弹窗一致），空态不显示占位提示 */
+    header h1.main-title .customer-name{color:#d97706!important;border-bottom:none;}
+    header h1.main-title .customer-name:empty::before{content:none!important;}
+    /* 紧凑布局：确保整份报价落在一页 A4 内 */
+    header{padding:10px 18px 8px;border-radius:10px;}
+    header h1{font-size:19px;margin:0;}
+    .card{font-size:13.5px;margin-top:8px;padding:12px 16px;}
+    .card h2{font-size:14.5px;margin-bottom:10px;}
+    /* 打印/导出时隐藏「产品信息」标题 */
+    .card h2.print-hide-title{display:none!important;}
+    .grid-params{gap:8px 20px!important;}
+    .field label{font-size:13px;margin-bottom:4px;}
+    .field .unit{font-size:11px;}
+    select{padding-top:6px!important;padding-bottom:6px!important;font-size:13.5px!important;}
+    select, input[type=text], input[type=date]{font-size:13.5px!important;}
+    #unitPrice{font-size:14.5px;}
+    #planTable thead th{font-size:13.5px;font-weight:700;padding:8px 6px;}
+    #planTable tbody td{font-size:13.5px;padding:7px 6px;}
+    .period-text{font-size:13.5px;font-weight:400!important;}
+    .disc-text,.num-price{font-size:13.5px;font-weight:400!important;}
+    /* 折后价：绿色加粗放大，省的金额跟在数字后面同一行 */
+    .cell-final{white-space:nowrap;background:#f0fdf4;}
+    .num-final{display:block;font-size:16.5px;font-weight:800!important;color:#16a34a;line-height:1.2;}
+    .num-saved{display:block;font-size:11.5px;font-weight:600!important;color:#15803d;line-height:1.3;}
+    /* 最终价打印样式：蓝色系，与折后价的绿色区分开 */
+    .cell-finalp{white-space:nowrap;background:#eff6ff;}
+    .num-finalp{display:block;font-size:16.5px;font-weight:800!important;color:#1d4ed8;line-height:1.2;}
+    .num-cut{display:block;font-size:11.5px;font-weight:600!important;color:#2563eb;line-height:1.3;}
+    /* 打印/导出：两个输入框都隐藏，只显示「提示语：日期」的纯文字副本，避免重复 */
+    .qr-date{display:none!important;}
+    footer .date-wrap{display:none!important;}
+    #footerTip{display:none!important;}
+    .qr-date-text{display:inline!important;font-size:13.5px;font-weight:700;color:#b45309;letter-spacing:.2px;vertical-align:middle;}
+    footer{font-size:12px;margin-top:10px;}
+    footer .qr-tip{font-size:12.5px;margin-bottom:8px;}
+    footer .qr-date-text{font-size:12.5px!important;}
+    footer .qr{width:78px;height:78px;margin-bottom:6px;}
+  }
+  /* 平板~手机（≤768px）：6 列放不下，表格改横向滑动（隐藏滑动条，仍可手势滑动） */
+  @media (max-width:768px){
+    .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    .tbl-scroll::-webkit-scrollbar{display:none;}
+    .tbl-scroll{scrollbar-width:none;-ms-overflow-style:none;}
+    #planTable{min-width:640px;}
+    thead th{padding:10px 6px;letter-spacing:0;}
+    /* 7 列列宽（含最终价） */
+    #planTable th:nth-child(1){width:10%!important;}
+    #planTable th:nth-child(2){width:12%!important;}
+    #planTable th:nth-child(3){width:18%!important;}
+    #planTable th:nth-child(4){width:20%!important;}
+    #planTable th:nth-child(5){width:12%!important;}
+    #planTable th:nth-child(6){width:16%!important;}
+    #planTable th.col-op{width:12%!important;}
+  }
+  @media (max-width:560px){
+    header h1{font-size:18px;}
+    .card{padding:18px 16px;}
+    /* ---- 移动端表格适配：6列信息多，采用横向滑动查看 ---- */
+    table{font-size:12.5px;}
+    thead th{font-size:11.5px;padding:10px 6px;letter-spacing:0;}
+    tbody td{padding:10px 6px;}
+    #planTable th:nth-child(1){width:10%!important;}
+    #planTable th:nth-child(2){width:12%!important;}
+    #planTable th:nth-child(3){width:18%!important;}
+    #planTable th:nth-child(4){width:20%!important;}
+    #planTable th:nth-child(5){width:12%!important;}
+    #planTable th:nth-child(6){width:16%!important;}
+    #planTable th.col-op{width:12%!important;}
+    .num-saved{white-space:nowrap;}
+    .promo-btn{font-size:12px;padding:9px 16px 9px 4px;background-position:right 5px center;}
+    /* 省的金额空间不足时折到第二行，避免与删除按钮重叠 */
+    .cell-final{white-space:normal;}
+    .num-final{font-size:15px;}
+    .num-saved{font-size:12px;}
+    .promo-btn{font-size:11px;padding:9px 14px 9px 2px;background-position:right 2px center;}
+    .del-btn{font-size:15px;min-height:30px;}
+    /* 删除按钮：加大触控区但不撑开列宽 */
+    .del-btn{font-size:16px;padding:10px 6px;min-width:0;width:100%;min-height:34px;
+      display:inline-flex;align-items:center;justify-content:center;}
+    td.col-op{padding-left:0;padding-right:0;}
+    /* 下拉框/按钮加大触控高度 */
+    select{padding-top:11px;padding-bottom:11px;font-size:15px;}
+    .row-actions button{padding:12px 18px;}
+    /* 移动端底部：提示语与日期框保持同排对齐（日期框略窄，给文字留空间） */
+    footer .qr-row{gap:8px;}
+    footer .qr-date{flex:0 0 150px;width:150px;height:42px;padding:9px 8px;}
+    footer .qr-tip{height:42px;font-size:12.5px;}
+  }
+  @media (max-width:360px){
+    #planTable{min-width:640px;}
+    .promo-btn{font-size:12px;}
+    .num-final{font-size:14px;}
+    .num-saved{font-size:11px;}
+  }
+</style><!--pnid:Y1LfjpY6pnUrdmRJ8DUCLf-->
+</head><!--pnid:umGBX2Ii6TSFKDxZH9JsPZ-->
+<body class="no-promo no-final no-service" data-page-node-id="DsAE4sAD1JQZYzZ7KwzmES"><!--pnid:O0IdCZrWV2O4y6eXpP9oV4-->
+<div class="wrap" data-page-node-id="KIpMxIiYmk9E0Se2jweUJF"><!--pnid:IJQsjzdzodeh2KrHXIPIfK-->
+
+  <header data-page-node-id="AGmnKKRteNThZ4TCUm221p"><!--pnid:5RTxiqD1FTA5LgyR8l9la5-->
+    <h1 class="main-title" data-page-node-id="El3NXO9VHyCAkqOrzzoPBz"><!--pnid:QPUCxPdqSmAfzuBgwUVMHc-->尊贵的<span class="customer-name" contenteditable="true" spellcheck="false" data-ph="请输入客户名称" data-page-node-id="UgXmASfMlXsnR0nLiLq20H"></span><!--pnid:aOXX9zgnUgL7Qy9qKoaeXR-->金蝶VIP客户报价</h1><!--pnid:M0BVHUcYJIRf9jC43sKWDi-->
+  </header><!--pnid:DHJ938Eh0wAm8tPAIHQUxq-->
+
+  <!-- 打印/导出专用：金蝶软件到期日纯文字副本（屏幕上隐藏，打印时独立显示在标题下方） --><!--pnid:If6H4arU2IMzDdjpDJc3JR-->
+  <div class="expiry-print-line" data-page-node-id="DMVxAihAMAAAnNQCnHEdIc"></div><!--pnid:XkTxpnPhY7jLY4XD2BvCL0-->
+
+  <!-- 产品信息 --><!--pnid:vNzxxVMzC8En8ojwBjTru7-->
+  <div class="card" data-page-node-id="BD7SxclZa0DqOI9T163chh"><!--pnid:cIh1xBGr3kIRDm7psUiAbC-->
+    <h2 class="print-hide-title" data-page-node-id="m1nFAaHdBZyNLBnGxp2Dm6"><!--pnid:dc6ycMQmMd10gQhuKZ1W1I-->产品信息</h2><!--pnid:6NWjE48hbGg2usmByCHHAC-->
+    <div class="grid-params" data-page-node-id="E1RnqHnniYDRzYY2vrCPvk"><!--pnid:GBYSKNoPsOIkGJ0zGiVHgO-->
+      <div class="field" data-page-node-id="qMgUbI27xITsNoo9zC6OPh"><!--pnid:LQUn4bwVpIQpAKzFb4dn57-->
+        <label data-page-node-id="hkOkGdKi0PayC7xKCS2bsZ"><!--pnid:69dr0E3BuGG4Qrts0mVKtZ-->产品名称</label><!--pnid:jcQgcGJHOmMB1c2MA9CRyo-->
+        <select id="productName" data-page-node-id="u8HUw8OSMgeiILlbt3ev3H"><!--pnid:4Whq9D1MltFVlXWfTUZEM7-->
+          <option value="精斗云" selected="" data-page-node-id="GPaJcJanA4VMFwjNlH0Na7"><!--pnid:Y55cHaEB8chtJsogdFlYma-->精斗云</option><!--pnid:fiW0rq9KIHfa9OQD8PFYgi-->
+          <option value="星辰标准版" data-page-node-id="OENraVo4Ip4ju58zZCKDjZ"><!--pnid:sNhfbe8wMhJCeAPYmgR8JG-->星辰标准版</option><!--pnid:yOk2oPdCq6ijawBRP93mX4-->
+          <option value="星辰专业版" data-page-node-id="KzoPVBe25T8SCph4WOdcBw"><!--pnid:1z12WkBJIt36ms3Ue6vxlZ-->星辰专业版</option><!--pnid:CtUDerIcOPucO3UmdfWGDe-->
+          <option value="星辰旗舰版" data-page-node-id="FWkFSMIw6ZfXeM0dNX46gv"><!--pnid:PDnzQ7WipJBkAWL3K6RkZu-->星辰旗舰版</option><!--pnid:KRCZlfgPvUjOnrG97w1dMX-->
+          <option value="API接口" data-page-node-id="Oz89YazEaBQ1e6MidD5HCb"><!--pnid:AvhIfgX0X1EaORZFJLJIAk-->API接口</option><!--pnid:yc01HsNRLqglqm9Qqx4c77-->
+        </select><!--pnid:E7qEsFN8CuTse5CwXa3rDc-->
+      </div><!--pnid:lxeJvrSFcDxvByJOwSHfx3-->
+      <div class="field" data-w="140" style="width: 115px;" data-page-node-id="XPWfbHNeBdK2a3WbZHN2Yr"><!--pnid:E82gNWlngc2nCEuqMgXx9J-->
+        <label data-page-node-id="unJLL1DUu4akp18mpYnMAs"><!--pnid:N7DHBi2Jp6pIkVZ1EP4Y9R-->产品模块</label><!--pnid:AYOakULfZSynKrZhL1QfeF-->
+        <select id="productModule" data-page-node-id="c3Rxnk7d6fABQCIUVOAVxA"><option value="财务" data-page-node-id="59dnGwgMRXLECCzpBF8Kwv"><!--pnid:eJ2iYoarLsf8KMxRQfKhHd-->财务</option></select><!--pnid:VoCfrQrpNFJ1IsxGboWVCl-->
+      </div><!--pnid:HnVWIpGWjJr0W3zOvBKMGL-->
+      <div class="field field-users" data-page-node-id="MHn1OvAKqOG96iisnpgjbN"><!--pnid:hBmW0sVhHtxutahYzvopbp-->
+        <label data-page-node-id="SEoNQZEC3nXiFi9cApeT9H"><!--pnid:Ch0wPBoJPjd2lwluF5UwWE-->用户数</label><!--pnid:FCp2UCptvcUsBGcyMCLTfN-->
+        <select id="users" data-page-node-id="DkkMz31Y4ZKO3eDEgiHsXe"><option value="1">1 用户</option><option value="2">2 用户</option><option value="3">3 用户</option><option value="4">4 用户</option><option value="5">5 用户</option><option value="6">6 用户</option><option value="7">7 用户</option><option value="8">8 用户</option><option value="9">9 用户</option><option value="10">10 用户</option></select><!--pnid:C8AD1PnkoPdCvQrM2jeWIh-->
+      </div><!--pnid:ljO6nUbt4AkK6IhPa4ykh0-->
+      <div class="field field-accounts" data-page-node-id="CSDuTjtoxdAYzvB8edH2LK"><!--pnid:6wcq9jI3gbyBKtEZ99G7l7-->
+        <label data-page-node-id="euFgGSH332TCYfOGjrAgkH"><!--pnid:ZdkmlO0FxzlNWgYy7GFEJB-->账套数</label><!--pnid:e6BxrjpL4ExgwM5MZjBAIP-->
+        <select id="accounts" data-page-node-id="VerWyynd2w82mMgNEF4Iq5"><option value="3">3 账套</option><option value="10">10 账套</option><option value="20">20 账套</option></select><!--pnid:FnhvamMZBa448BrzKVBm4x-->
+      </div><!--pnid:B2g4FPoI2jZ0uT5zc9z0rB-->
+      <div class="field print-hide" style="width: 115px; flex: 0 0 auto;" data-page-node-id="9WoG3dVxqW1Unmrt9zN9oc"><!--pnid:g9lRMRycop9m1GDwu0ywk9-->
+        <label data-page-node-id="8fCSuXQvAPo9TF8SmBbBmg"><!--pnid:e6CzR9zlXbXPE2TnFjja7W-->年费 <span class="unit" data-page-node-id="UlRHerHddqheSholktDIQL"><!--pnid:OuZY5KhKdNEflqIAVbyNBR-->元 / 年</span></label><!--pnid:p0HQOWvKaCia2uuDzmpHKR-->
+        <input type="text" id="unitPrice" value="798" inputmode="decimal" placeholder="请输入金额" data-page-node-id="p4pMyGrDecyMqDuYOIGM5o"><!--pnid:65dVXt8LdLRxcANEih668c-->
+      </div><!--pnid:uv0GDYtrCwVbL5NkuwEAZD-->
+      <div class="field print-hide" style="width: 180px; flex: 0 0 auto;" data-page-node-id="LPrz8aAptjyRnYZzHyzdJ8"><!--pnid:If6BWeBSWCk9mYJ7RbmEgj-->
+        <label data-page-node-id="sezRXFaAjrXzfEX57bVOZI"><!--pnid:VtEAmBmCGowrxtRI1jNv3Q-->金蝶软件到期日 <span class="unit" data-page-node-id="z9L2RxqCzu26oGw2HLlFOE"><!--pnid:un5819kZgvrSXiTfJit2VO-->选填</span></label><!--pnid:7ui03ASLuUvsYr9sqkevqa-->
+        <div class="date-wrap" data-page-node-id="fE7dUddECWzlM3HEc0R57j"><!--pnid:zDFP0iTJfF5D7xx1XeC6pl-->
+          <input type="date" id="expiryDate" data-page-node-id="74fU9MXVuESdSilMzWi1DE"><!--pnid:dcwOMjlYCDkDvQ1c030PQx-->
+          <button type="button" class="date-clear" id="clearExpiry" title="一键清空日期" aria-label="清空日期" data-page-node-id="S03MIdyrrUmOmgpoANLyzc"><!--pnid:3xa8Q4fR2eCttslZtJNzqY-->✕</button><!--pnid:OtFDF1Ix4Y68y6cjZKCs7e-->
+        </div><!--pnid:tBUfGftv1oVYAg7jMXqlNA-->
+      </div><!--pnid:FozyUqH4rPyWnc81inmXGC-->
+    </div><!--pnid:mowQJgDqabk4Zawr2tV2bl-->
+  </div><!--pnid:9PY0zmUtVtUFBSx1F8pvES-->
+
+  <!-- 方案表 --><!--pnid:qbj91CjlDX0BICEPO7vVtb-->
+  <div class="card" data-page-node-id="z3zG5afeK5fv4lBCwZv2XC"><!--pnid:gmryUnDUObEr93U9JVI3cm-->
+    <h2 data-page-node-id="gyhBCaHJ1MZvbgxIw1i4al"><!--pnid:gAdU9hgXpTv3mFZBdnyLQ1-->方案对比</h2><!--pnid:SHxno4XaVyr8KlajuFa7EY-->
+    <div class="tbl-scroll" data-page-node-id="s8i5Nlo1sGqLQV2rTchNvK"><!--pnid:q0he65DHu6JOzAXzTjan2s-->
+      <table id="planTable" data-page-node-id="rXvixq9FJjw4P5TejQfRsc"><!--pnid:SPzjaXztIY5hF31sUeVphk-->
+        <thead data-page-node-id="T8izf2tR0nYrTi89W6I38D"><!--pnid:a63aNq2XNNbJWm6EwJFMk7-->
+          <tr data-page-node-id="fRC7meoILsApenI1ODljsL"><!--pnid:AlpDztFA0ThyqqjcVtdNpf-->
+            <th style="width:10%" data-page-node-id="XD2zwg1AMB8YBYRug1GSlO"><!--pnid:vNfMaO91D4Zj0jx9o2Jouw-->年限</th><!--pnid:wZcwLdVtx1JdTVzVDyXXol-->
+            <th class="th-orig" style="width:13%" data-page-node-id="PmTKEgLw1RPRtmpcVNdclv"><!--pnid:UnnYGI5IRM4pMbr9GKh0wY-->软件原价</th><!--pnid:iRC6G5xklwsnFJilrrmaWm-->
+            <th class="th-disc" style="width:19%" data-page-node-id="SJ1Onbp7yGqmaPdj89ZwWb">软件折后价</th><!--pnid:c2A1P7Wco6SZT5aze8gi8o-->
+            <th class="th-promo" style="width:18%" data-page-node-id="shXMCpJQ0BQga9O44d4phm"><!--pnid:6cBEuTUvW5ILNjumufasEe-->
+              <select id="promoTitle" class="promo-title-select" data-page-node-id="SyNOcxbnsorUdSxqljGBMG"><!--pnid:hbvZcpE7dA7XQpYizwHpaW-->
+                <option value="节日特惠" data-page-node-id="rwMnqDePThQAd7qZgrgHjF"><!--pnid:LuIY6KbF12Aipse5RCdswB-->节日特惠</option><!--pnid:kNEeR8YCSy2uMKBr5CgZ2Q-->
+                <option value="新年特惠" data-page-node-id="nHGbuMyDdTiLGqkXd3T17I"><!--pnid:Ycw0391mDHGFThtv4sch5R-->新年特惠</option><!--pnid:JYC7UUY7ZvUF5oMWIVniIZ-->
+                <option value="会计节特惠" data-page-node-id="PPXbk5lE7JIKmWW8eBd1ej"><!--pnid:lcGMEpMO6ivbH1JlHLnhpj-->会计节特惠</option><!--pnid:gEXgkARVXZszYdBsJvdOw0-->
+                <option value="520特惠" data-page-node-id="VNctyX2dHSHqLjJG6xXaFJ"><!--pnid:r08YOjyHLYQbQosqhP1H6W-->520特惠</option><!--pnid:HdUYxl5lHcE962zBxYQBu9-->
+                <option value="618特惠" data-page-node-id="n0JMHsBhDSGXaktImYMIs8"><!--pnid:dU7mg4mebbMl1twvTGCp7U-->618特惠</option><!--pnid:3p5GMFpvyqEUrSY7CseNGo-->
+                <option value="司庆特惠" data-page-node-id="crLlo2cqzW60yFQLg51LrD"><!--pnid:0i2gkUurb58ZXThOSzRsY5-->司庆特惠</option><!--pnid:ztHD3MMy7Y4F4in7pv5y6b-->
+                <option value="双11特惠" data-page-node-id="dAi59AgHt96EaaizdPlHNq"><!--pnid:u8Rc3etnontvPBm9g5gF6g-->双11特惠</option><!--pnid:bv9ibhAv4SklHD0kQTtsAH-->
+                <option value="双12特惠" data-page-node-id="JSIBs1ZxDXsetJoYFJS0Y6"><!--pnid:8Tf0KbSypbyOaQWcPpINGe-->双12特惠</option><!--pnid:DeK3d8MSq1bPzLk1LCc0Qc-->
+                <option value="年底冲刺特惠" data-page-node-id="VZVYwvMlygu9KC4bib3Ffu"><!--pnid:ZEqfksqH0DRc6L2WcvAIeO-->年底冲刺特惠</option><!--pnid:KzG6Vn8mTb3lGXAzCYUdJk-->
+              </select><!--pnid:zJMDTpLghBIxoSK80Frjjb-->
+              <span class="promo-title-text" data-page-node-id="KuLmhqi4xsQPrYC5lqxy6V">节日特惠</span><!--pnid:8DbdQxVXKZqz4LjTBqwFMB-->
+            </th><!--pnid:GSgX2zlRiWIbg6A9e9fMLF-->
+            <th class="th-service" style="width:12%" data-page-node-id="oTo4Te2mdeGEScqxO6xdos"><!--pnid:xscXjIELAPlr40nX9ER1Bh-->服务费</th><!--pnid:H3McYBx6s2mF9sW2LmkWSQ-->
+            <th class="th-final" style="width:16%" data-page-node-id="bfnjf5BvuGlv4EwZyNaekV"><!--pnid:U1nXKoB2l5F3DCBulljbQL-->最终价</th><!--pnid:aBABPgH444RIMRQx4dwGmT-->
+            <th class="col-op" style="width:12%" data-page-node-id="rj5pVrgZVj9J3C4ZOCZiUl"><!--pnid:XXXP0iiBvSwNC9H96zk14U-->操作</th><!--pnid:RIamiSmSUde7EYbvoO5sZQ-->
+          </tr><!--pnid:JiWM4DKpRe27mLojdqLSOJ-->
+        </thead><!--pnid:GrADXVut8ODYZPQCV0pxjf-->
+        <tbody id="planBody" data-page-node-id="OrFKEa8jQJ4ElXzQkj4fKM"><tr>
+      <td class="cell-period"><span class="period-text">1 年</span></td>
+      <td class="cell-orig"><span class="num-price">798</span></td>
+      <td class="cell-final"><span class="num-final">798</span><span class="num-saved">不打折</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn" data-promo="0" title="点击选择（可多选）"></button>
+        <span class="promo-text"></span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="0" value="" inputmode="decimal" placeholder="" style="width: 100%;"></td>
+      <td class="cell-finalp" data-base="798"><span class="num-finalp">798</span></td>
+      <td class="col-op"><button class="del-btn" data-del="0" title="删除该行">✕</button></td>
+    </tr><tr>
+      <td class="cell-period"><span class="period-text">2 年</span></td>
+      <td class="cell-orig"><span class="num-price">1,596</span></td>
+      <td class="cell-final"><span class="num-final">1,517</span><span class="num-saved">2年95折省79</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn" data-promo="1" title="点击选择（可多选）"></button>
+        <span class="promo-text"></span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="1" value="" inputmode="decimal" placeholder="" style="width: 100%;"></td>
+      <td class="cell-finalp" data-base="1517"><span class="num-finalp">1,517</span></td>
+      <td class="col-op"><button class="del-btn" data-del="1" title="删除该行">✕</button></td>
+    </tr><tr>
+      <td class="cell-period"><span class="period-text">3 年</span></td>
+      <td class="cell-orig"><span class="num-price">2,394</span></td>
+      <td class="cell-final"><span class="num-final">2,155</span><span class="num-saved">3年9折省239</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn" data-promo="2" title="点击选择（可多选）"></button>
+        <span class="promo-text"></span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="2" value="" inputmode="decimal" placeholder="" style="width: 100%;"></td>
+      <td class="cell-finalp" data-base="2155"><span class="num-finalp">2,155</span></td>
+      <td class="col-op"><button class="del-btn" data-del="2" title="删除该行">✕</button></td>
+    </tr><tr>
+      <td class="cell-period"><span class="period-text">4 年</span></td>
+      <td class="cell-orig"><span class="num-price">3,192</span></td>
+      <td class="cell-final"><span class="num-final">2,873</span><span class="num-saved">4年9折省319</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn" data-promo="3" title="点击选择（可多选）"></button>
+        <span class="promo-text"></span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="3" value="" inputmode="decimal" placeholder="" style="width: 100%;"></td>
+      <td class="cell-finalp" data-base="2873"><span class="num-finalp">2,873</span></td>
+      <td class="col-op"><button class="del-btn" data-del="3" title="删除该行">✕</button></td>
+    </tr><tr>
+      <td class="cell-period"><span class="period-text">5 年</span></td>
+      <td class="cell-orig"><span class="num-price">3,990</span></td>
+      <td class="cell-final"><span class="num-final">3,192</span><span class="num-saved">5年8折省798</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn" data-promo="4" title="点击选择（可多选）"></button>
+        <span class="promo-text"></span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="4" value="" inputmode="decimal" placeholder="" style="width: 100%;"></td>
+      <td class="cell-finalp" data-base="3192"><span class="num-finalp">3,192</span></td>
+      <td class="col-op"><button class="del-btn" data-del="4" title="删除该行">✕</button></td>
+    </tr></tbody><!--pnid:1EVQKsCZSJRTOAPq7Sivvl-->
+      </table><!--pnid:oDREwSgcYz6cVrDbI0AedN-->
+    </div><!--pnid:ofY9TeTtidx2gifPZV8MOE-->
+    <div class="row-actions" data-page-node-id="Z9xPlh5dkzvkoAh1Bli7PS"><!--pnid:vGOnB4dAhTOZJ6l7EfkYAM-->
+      <button id="reset" data-page-node-id="FpVl4eNSNCkpETR2Bp7yvi"><!--pnid:gFjxFgvDAnkej1hm6BkqAR-->恢复默认</button><!--pnid:VXjVyqD6siftPIpiRCJunm-->
+      <button id="copy" data-page-node-id="Yevj8PI2GqEA670hsac3aB"><!--pnid:FfbfiMsBDQ1AsA0E4fxFoh-->点我看价格</button><!--pnid:1Jj0g1c3Ye3t4IUT8biAeC-->
+      <button id="print" class="primary" data-page-node-id="eWHLmDl6hjALxdt8b67Ej4"><!--pnid:akGzJZHuOGVfVx3HCj2hbZ-->打印PDF</button><!--pnid:LPTkL6ORG55k5pvedPFcEQ-->
+    </div><!--pnid:Efg1rQmwRvlRSgUpKXJB35-->
+  </div><!--pnid:YxlvqK1qnWM1vjC9yAs79m-->
+
+  <footer data-page-node-id="HcaMS0WokXdCt3P7SmEMRO"><!--pnid:G1WgZLcDQ7qlJ3sxymUMyV-->
+    <div class="qr-row" data-page-node-id="cFYnavLIH8BkUfnbFg9vTd"><input type="text" id="footerTip" class="qr-tip" value="购买多年更优惠，优惠截止日" data-page-node-id="bzGoTvLLFbCTMoqimHikDZ"><div class="date-wrap" data-page-node-id="AZG3HFrQqOV10z6NiKpWUS"><input type="date" id="footerDate" class="qr-date" data-page-node-id="nJWlEkMXV5kabCuT2qhQn9"><button type="button" class="date-clear" id="clearFooterDate" title="一键清空日期" aria-label="清空日期" data-page-node-id="t0GIF1Q6VikPvm0CyIFLCO"><!--pnid:tXMQkyCSBMRJBIqFSCfqEz-->✕</button></div><span class="qr-date-text" data-page-node-id="26y3udXPRilU5vGPCpE7yT">购买多年更优惠，优惠截止日：2026-12-31</span></div><!--pnid:yJCOi6B068Pz0yKw6kh83o-->
+    <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACbBAMAAABlk+/GAAAAGFBMVEX//+7//uz79+a+ua1UTEwMCgkBAQEAAAA8x11zAAAR9UlEQVR42pWaT3bcSHLGfwFi26xMgNq6iwC1FwlpP3Z3X2D6BL6Xj9CeC4zUs2+pKHk7EsDq52UTyCiNt4XwIhMooEiNn/GexCIIZEVGxr/vixDvlMXlFDAVl34Xm24u/p4uNdkuX5ZRcxG/XM7wWIB0M+AZvnoPwQOEw+lpC7B+edRcmuUNPmvtHgOUW4B+KG+PvxYNjH+5+FcY/7M8Pf4BqN3y5T/2+WlfaQeZf9Tpa4+IfwQPR/AwzmKDAUhhy+XIV4vJBgx8evjptXrao+fP5Yqd1JltwILMitPpA6ODwBjlUsSBF1MIJ1kc5EA7r/fye2gpGxDg+Cl+97ADtGTzK1oCtpMGpObL6uWrV5CDhYcouwlA0KtJuuFgL4CxI67fpReHrw3gDcCmm/4KyKM+xKU3sCBJjQourFXjw1N1rkwlB8XHW+PhZFB4BaSyAIh3pgSrMBeeHJOfFRp1h1QA9Gm5YYTCO4Via52BZZXdjx2VhdA9Ea9wAMdPSbrpjvWTalpxF0TpHu9RoDre233RjDu1AGSr5bYAXzgtNxum4hCdnTXejR914bPuqQrtyXKAE3Hqpr/qC05uuVFAkpUv3ShZHdh8sourrAEK+v3oIGvA7sPOdANIwwclu8WB3aNPZMw5vxlVgQ2t8oKigOP9mIxVqvEtaAW4MGiyqcWVreXWhXPqmavK2R4tOMDsm8u5tHGnRLdMOjQV7z1LBwWk8IDI2WbXl/R9+apv40LjLruFpMG9262iZU37VHdnB2HW6RsZO3UArXsBIFLB0Tq7ult8bzUb6ipArRcMCEpI+9IXJ5v6Vgw8k06fN8k5P6QAgTgceOxCnWx0bb8YyCRduzRIjrsRKLe9lVvbgTS2A8hu2dHYzlqpNktlAymy5qAMwTxg6ZCilxfVEaked8rVn49/CeKMatxlzbgLlmJGetw0eopNJ2tRVf4Un859KN2NdhOylWY0qXwyFL+OXnZw8cXosxv0O7w6nUzZryzaL1/PwdcLOxapXP+pdkOXnMEX1wxDY79mP9DR0PHaugPhgWIDUJZLj8jhUE0CBgErtkeyapwFyIrvfv3vfx+QavyP8ufxl4sfLu8F2sOPAFQ85xVhitBPDcwdQzIVJG7XDk99+HmviDsGe85op2ddFs/IUqYXZRPv5GEY1u8M98rYKaFTfYFU0o3+f0zuBK2lo2IYyjK+JAzj2gryzb2tBRjaaNbROsvy8W+ASKMUxfAu+3l89/WHzdvkm/0qCmzIg0/ll2lMh4EUFadiw5Q87dTFoshtJg3rZLCmHpSMuZhzzkejlbUB/9+XX5+sXDMc4okPB+8GLRyYKTDo6OfKJxh0VHQg10B2NzwAUrghQOGOn/JkPIOLld9vh3r7+VP5akqc1h5mb7ed43KX/XD5TlTqjVC7Dw8A9fZzgPLV38lxCnIKU7YOPPYg4/QnFwJqpRsVEK+45MMnDeWsLVeeaM30SSg0JbPDXP/IyiuKa7DJlLJq7LK7sStcUYN046qwL66BjqhNpSNrYAjDqFRu7CAHqR009mEPyOvt+/3L5vPu5jZr4PFva0+SBsZfkh1h/f7NFt5rZ0L56vP9SOZkKbBNW53wwbjaanwqLO6J96jNOsxVFkoSx0K7TxT3RJ2KBTCCbADdkGME8xZMs9qBBXEWshoC4pDKh+HrrcRQ3EjAQ3Zr4RBMkgUVzWClg+yu1xwZWmk2O6By0LZG35eVWL+/egVZdfyYV+MOQO5sJz+Ar2xHy5vpfAoLxVao9Lt9jkkQxDSqywIErjwwXIGJf9QLfxwUKP0YMkDFYWEuAD2G9yD+D3LEQkHKY95SFvHh3J7PM5E8Hz4xBPACFgLiTa+x7uQnUmRhLIouPlYAzpkUyDDKdcxvUkzZL3cRCNVA20Jdf3Hltt+Vt1PsLZpxlzVjB0rEgwoNWNfWddsC1HW/i6k7V8FSPrQQ9Sf+MVwtLOsYLlKuOERoQtTyQa6/ROn8Y8rCmbeNm5Vk0Yzdmd2ibgqfMt07c26bdFelFO/J0snag/gEfvz8bGWH6SQLCBSIW8JjcTBqnjVgO+D1JurPpO/LJirjYgbDWTPuT35rO15/3yDUs6T1Fv7Y54gjmCJRIaYbQ698H3wyqUmD/fzJwA6IuKnindT5B5kCbq5yxEx5MGSCkTL/t1SoS5W0uGfTtvipGJP4nolf1NV2DrU1/bPzM8sVp9S0h5gxYwVjO2nGe+j32W189vjJooobGD9S01J//yvldgeU27IpTsWsVLQR5kpkKD53N9UXAetm++sctoOyAYbDzWV7qBn3JeMeSopilu4UxHzCc26CWNjYwei+djGpT3sVc88n4jNcIad4bArIMCpw2WKpBABwh/QI59AlB7undjVfFGrn3E7LbdlkgsNUrknbiD+GLGyi5lRaDpGEkb4vt7GWz8GGQ01ljwneDfuLSRUaqjNLcA9qw9d60+qJU8A6phI0Oz3v/RrRCZvf/TnEcuqCznUeBt5L0o1bQTxNtJfOJnWKuKflwjqW6qLUV8itJWQtoP6Ovi+3gridltdFk50ttVFMwkfARV9tte/Lsjel76F8BfkwAGEjWJZt3++jEsbuwopKZwhnMnmnsw44NOpgfKTjzau/QuiAC02bFaek9I3D2ZP6TmbtKk6dEiyEEM9VofAreOzwHCIpgSKoePtGmZ2YBQWLEkRoN8WCHBC5A9oDUpZ9X5YZWWW7dQ6L9f8GpAZnLUhlRQHDIFa7fl+7BFMwCof1B6j47b9+2kLF5x2Iy1bCHVyYGKF+T1ZnFfD+k5Pi9reQVVG609nLFC2dngiz5X7PCC2LnmCHky4ytnMcs5BqI0XAyRKHKzCE50ofU7OZAcmzokj4NRu7idDKriGr7CFb0bDR7bsZhdlDJK8kzNE8l/pyOABSb/76Oxgt8NKg/NN7ztkhddjDCdT1n35ygLXfJj6eQoapmnMmeko09nXBEYap5M1O1qCxCpmf15ii02riOGAioLZKR957/JRv800IRTEMxeYBtYpBK+Cy0+g4tnQOh+HEDUOxKYrhAEV2ikTx2HLbff1581Z/ot+bXH3/Xsst8vdP0D8eHAIEJynjCnopt79c/Eyz+SVaNBMBPjuZOx37ytQS4LAVzwWgOjvXE4ZMJ5x7Xho6d3p3StanAKuSuDGZiUSA3F8vCvexg2EsPFq5MZxlbA/+kHR4n+wOpDIGhWw7KOSH2p3K/h3Qyo3HFbefV9LqMmk4axUn9Ht1b7bQdepf0n8yMrd0pYQpVnpxK0S29rNgIXl6SFBN0fiy+DXdIrPFuhmZJPQ8o0IvHguLb8yj6xWQJecZ9mOXVWN3Sl2KKJGZxEPFMCR4XAEMelgt19HgbXLFkWEoq76zxJv4hfZUIKvsHpUKR+RzOrWVz9pB/FJFQa/844NbOm5gM5uNHwMm4pJDig16TqXa860Tm9Z3ZzYriPPPvJoTRp/BMMTQKs7whYXsmuDd7xIdxQTCBNXVPMgwTkl8+UX52Modzna8oVW4cUK57Xdl0w/lv/w+x3o/g87YS2EH3Lj2rCjL7SFrHGIHY+zwOMiKx3Dl+1QXq5N11yNkHmzck90s6p5ps5t/zOpI9Ix9AwyvzTKmZr+uh3LvSwvexA2j+AhRMPEWiC0wdbb0sQBe4m8RdM70LeJHzbPGdrx2DW1b19C2dS2UZb8rG/lu5todk3G5Q5MKtghTvoQ6PVWXf+xzZGMH8GYagZsURmGPofSMkXD0JqaGOvzhDDb5RUND/B+LUntO2wvVWbiOzOr8VISS7rAB8WriUqhLQTZ3sXsaEGdhoizFiSfIZvs7LiosgAXUxAXwGgYYO49pCnup6MlDK7VzdJS10KFAp6Ury2F3tS32fa8x+cXU54thgHrToYd7F7NE5wAuXkUzfshqB/3X2kFEheP9Gzz9cOW469QD4px68Mj2PoSysUFtMzz8mBpXgH85OVnp/knWvt5Hgm/cg1wjl6YgG4NA9m2YEvOzeDtYmBgDCySglwkBMm+q6ryESygKsCBb8ZE3tJA6oPOpdRRFf+icVNaBMYyZj+WcuFDZg2EdZBWSyrxhKKm0D7FSungFOe5iWu74+5vtow3Dy+pzrKXalzN28/54n8VmQWUCFNvD5dt9SVH9VQGG4SWQcyjWdZLTc6D1pB0kU9tK5+bV3BGwddKbWikmdgZSNH2vbs6wojgTkzlXtFMDXfr+6gfIKJuhK7fjR+j32fV3n05Rt7imlbuzvkzt+ofa2e5IjgyWahes4802kl4jvvpsQPsiNpwTvabV2H6dWjMT4C+240NWfe6MbJmKw2m+wFQietDIxWBzvjrvXWEnhjV3MmtC/DNJ6AnjA+hmxV34RfjM7tjRAi1lCf07KLdtFMVB9jrlhrhOwy7Vwi21RZg39VPK5vFTLsVlqx3QSbmF93u4iFkD9AVF8Xh/8edpl74Yd2CdGJ3E8xv2b1K5WFS/TZ0oTXEwWOCc6LNVX2QxAKGn/srKZ+dwb3PDi2/0nJ/5Glsw1bm11DVAe3h8C1dXYLuR2gnlazmVfcjd8CB3MFtdi4KV5fEdmBx35SvIbfhaO5CxP7SivtzC5w6kUooimlAYAS7uXJfdgY+Ne6xV56DiwwMIHRcKOZqlGnFY+mqM1YnZPuW+NWrWSIKFEx7M/rm3/3+vXBqGAYrvI92Pu0f1jvE+yXMNkG1BUhqzYYjbrTQeVpHMcuyUXKrNO4WfIt6wA/0estsvuzQVcj0xiqeeSvZzZL9qUCwxjLj395dLCn9SmZqIgG4UuHqui6SOZWuKZIV2cE/Sh05NU/t2J2o9sOMXNp7bMGjAD4PGMRaKRJrWcTJhqpj3co1YZ8j11A/+/mOa7+imGYSH3LoAyE7GrFVAXjefFYPiFh4fThorr+Fy55H68p0C8iP9HuC1GzSA3Nx9IbMQLEKTmN8Md+6cs5GZWgg4dNVglkhCWRxvSQyWxno1ETdrPCiOOBQUpmUJ4p8gSdA8jiWc+p863Gd3LpXEUieX6exOnjuOikERTRMzkPtKIiDZAIfNh0Pf1XeHtLusktTaL//t3Fi8AIUzxaC6jiX+eujLYaaIOMHj9MSdOn3eWMRz4vQdLjuParpucJ1OxC1jw3nUE7xDIV+1vcThPE4GMp9KSD0UBQRCFDXbSvTWcJoWMAib6Ck52Ic5lb12cLPF+o83P8Ljp5vb4der147jX45vY8bwP0J247C3B4CdCyDQ9levnoy3LCgBOe3c/RMnm6SbDDE7X02fqEaXa+jps61DLWCaLxLvNPQVpprIuyAeC57Y1ZhAULH2fsRbNO7UjI7h7HNart8b0O/L5ri7aI677N8ga8adTRDvh7RKnSbj6vKLQrs3l5/EPWnuwSkwXPnH7qV/HOIYx3Eel/vHtH+/pgsCz5XLiUa0s2OI00ZubXl6FnufThqdooWFQ7GJv/ksRP25YF50s5xSkdnA7elMhbXzrvu+bMad6RVZM+5AmrF7MGlwtiMmhYioU8lTPob83Bkj4LVII1z4x27q5Bn4kbErfQzOfnr6Zmqs2uNT6U7jrdHtr1OZqM45NHG3Tvw0ObMuoJ9Il+YrkgaDiA8EGPFp5JWAV/ETiTszYhNMOTvVcgtfdBgHYOyk6YehA+Prn+ik3ry1jnrT2O4Qxapiu2KGKefNHu/BMQwodO7KHxl34B3F2F3cjWLtRYPffJiImGR8EaZk306mbml2y+Z9LHVcGonzy4rx+eUmQlvWvGPsnixaqQoEI8T6aR6r+sA0t2W0XwCuXvch5tqzlsWPgNu8kxuH3adKoe8Gbrb9r2NcbmLXfJp/Eady3XM+nbxIDuFQOyz1WMVa9eIfhymi+ODXO3UczuRyT/ODPc3t+TI2SLSf6wj8xSdA4tcxUph7eNHqJiwlm4d8DlsnEYqq11gFWpvdFg3Y/cWr+NL4kWb8GGHKBqqF1MXd8SFPwFnYyFSCZc1vFtH54+4FWQXH+3m4a3fR0BmyK24cZLenkdyi+Dz7rK1D12FJsT1FEmd49vT3fA6sJvML+mQKL9URBu5CL92pRRqSNu0EU86LgOOHkdh5N8b0M0KVBPB0hinzoKH2OzjGaYxF2E8zLuriR5vH7h3qVHABrzYbqVu0isH0fwH+SAY+jue7WAAAAABJRU5ErkJggg==" alt="微信二维码" data-page-node-id="lQWH8rD8DkIO4LCctNtw1L"><!--pnid:EcryMoIPeUWGgZiaI3yE4d-->
+  </footer><!--pnid:acRrrdrhSHVKSjNSUFAOpq-->
+</div><!--pnid:Jd8UyjfxXIzHOdIHXb4H42-->
+
+<!-- 复制文本弹窗 --><!--pnid:X3aA4kHD0rQj0kYslvF00B-->
+<div class="modal-mask" id="copyMask" data-page-node-id="yO0cmeQXq57YdBP1hQhcKA"><!--pnid:9IK19oV9z86rpJEZb4Wsaa-->
+  <div class="modal" data-page-node-id="spOnsEyHJrS77ZFbFxY2MO"><!--pnid:T2sbNcUCSITbAejVXiPZKt-->
+    <div class="modal-head" data-page-node-id="ErlhBz41e67dikkGp5TW3Z"><!--pnid:DU8xV1BmJPkPTYvoFyIxUL-->
+      <h3 data-page-node-id="eST2gskyd3RXaeZEmLK1Jf"><!--pnid:CdaVtRDPPuGsW99Vx1bTvj-->&nbsp;</h3><!--pnid:FysFwu5gOZgBRg9jJdJl5Q-->
+      <button class="modal-x" id="copyClose" title="关闭" data-page-node-id="QmY52nOZzJgHxOmF58xhxr"><!--pnid:Q1jjXlHd2nUKFqRN54Ez1u-->✕</button><!--pnid:NvTPDAsHRZCHWvI8hduJHR-->
+    </div><!--pnid:biwQVZl1sG2aBfWnpTCvDk-->
+    <div class="modal-body" id="copyPreview" data-page-node-id="22vAdQrKBZVIMBhV70D1tj"><div class="cp-title" data-page-node-id="xDkL4vzwFGcVf6lD2ylkHq"><!--pnid:EGDPoh6YHipSuHHaF2HXXh-->尊贵的金蝶VIP客户报价</div><div class="cp-meta" data-page-node-id="vO2fFnRMJMuaTZVW8iV7hS"><!--pnid:52rGBVr6ikOjZKIKPMP4px-->产品：精斗云　模块：财务　规格：1用户 / 3账套</div><table class="cp-table" data-page-node-id="JWTFV0FM7DBQoeM6Q8SGad"><thead data-page-node-id="YxbRvviRk3NsjScIcjBPBM"><tr data-page-node-id="4Olo44mHgpCEQJwVcsQni3"><th data-page-node-id="g7NVBudPV1fwtK9q9sN9hi"><!--pnid:RgaV40jsacqEchH0MBucWx-->年限</th><th data-page-node-id="3cWOHJ0XIfe1tCAQ0iAZoD"><!--pnid:U286EBdsZLairAUOV9Vdko-->软件原价</th><th data-page-node-id="aFzRi0QuEPC7dzSG9UFCxW"><!--pnid:3T3IXr6fxMjbkXjudTvP6C-->软件折后价</th><th data-page-node-id="WvDjx6lbJIBpMJiIVuNXMY"><!--pnid:PPi3MZTcDRGWpaKv6f681j-->节日特惠</th><th data-page-node-id="IJ4y7YB1Im61ropHi89LHy"><!--pnid:AkcMMVgiMd1Ea2cGhpHZTA-->最终价</th></tr></thead><tbody data-page-node-id="AtfSuAcuFp61N5EUAe11eU"><tr data-page-node-id="THrpQkQjAIttQXGtaE9Jzg"><td data-page-node-id="owC6xRYKdeXx47aFGt8WiP"><!--pnid:cjsVY5uaYjDbBM4nXMSnXo-->1 年</td><td data-page-node-id="Xqw85mIVbMp7gFljinQIX1"><!--pnid:vUDq7GM89BvudPyF3VDZPJ-->不打折</td><td data-page-node-id="rzJrvEefAoKx0Xc2GE5xfF"><!--pnid:aOdvCStRZ3dC7YHiPb5WzM-->2,800</td><td class="cp-final" data-page-node-id="ZtkV3X6ZFCIutKYfq7wU8i"><!--pnid:bwjhXvSLr7CYExqIWo5NCc-->2,800</td><td class="cp-promo" data-page-node-id="bplnjgTnS0pNY4qlFffwHg"><!--pnid:ENlnuQJ8AFD4j0h9UGNK9Q-->送1个月<br data-page-node-id="Ehm51536vluChkppEY6VHZ"><!--pnid:wC46PR0HXHDzJJBFxiCVrI-->满1500减150</td><td class="cp-final2" data-page-node-id="D3ktfc9AV3kd5TEfpYzKm1"><!--pnid:dA8Mntna1uHLDyNugE6o4f-->2,650<span class="cp-saved" data-page-node-id="9ezVF1HmVnQ3VIHc6RiIqA"><!--pnid:H6xlxj2oFWfGlvcbkknhKC-->（已减 150）</span></td></tr><tr data-page-node-id="7JvvkzLWUioIFoMNv3BtA0"><td data-page-node-id="9b5OyAAW5lBPaj2HNpCxhE"><!--pnid:w22obSs1ONiSm64wxQWzUW-->2 年</td><td data-page-node-id="evy6Zd5n6MgSXkuFyGpc8T"><!--pnid:7MHwoTIgygpUcKLWQV4EX1-->9.5 折</td><td data-page-node-id="7io682y8XsLQzaRwVx2UlT"><!--pnid:ZcFLn3BmXGVl0679d02Aq2-->5,600</td><td class="cp-final" data-page-node-id="0iZjHqjlnckFYVhOnqNSMx"><!--pnid:5gPXMgPff0eDNIysk60I1k-->5,320<span class="cp-saved" data-page-node-id="P5WGKgxx5hLw3HagSwkE5G"><!--pnid:6GAAFEtXnEOu3qRBSbJmjD-->（省 280）</span></td><td class="cp-promo" data-page-node-id="jGJnXS6jHZ37NcS49LP7xT"><!--pnid:VU3aqVQD523uvIPnPCrxY9-->送2个月<br data-page-node-id="vg23D9cVtYWY0dndv6JvyU"><!--pnid:Ar54uv3GLqEbpOygv1LY1i-->满5000减500</td><td class="cp-final2" data-page-node-id="cErSKOJOaReNiC3CFZ593B"><!--pnid:KNST2zBNVrEDbwlHzSOp3g-->4,820<span class="cp-saved" data-page-node-id="JdxupJCZ71S1Cj6slSBEkA"><!--pnid:jbQiA80B6b4CM45xO6Be4x-->（已减 500）</span></td></tr><tr data-page-node-id="kEtmySynbmve3mmXVUfUMG"><td data-page-node-id="uSE1RSC7AA0ySEAGSu04Fq"><!--pnid:UMZW4m9hU762sMh5Rsh28V-->3 年</td><td data-page-node-id="N8FmdlMiy1eTokJhLjzSg8"><!--pnid:0AhYzjDxCZGTgm6yUc9ad5-->9 折</td><td data-page-node-id="CgA3ZyOK1iAyq03mZ8Mqhv"><!--pnid:00I3M5HsheS1UpAb0eGqn4-->8,400</td><td class="cp-final" data-page-node-id="wcem0D5PoZtGU0SBrMcJGK"><!--pnid:CYJ9ClbpbQYbdHtmK6fJzt-->7,560<span class="cp-saved" data-page-node-id="L8y0OSmKbVBZEfoX4kAvLg"><!--pnid:NtwUrofr4jIidczwzPLOn3-->（省 840）</span></td><td class="cp-promo" data-page-node-id="1aJoK2SHcOPVmJOTPFZrwG"><!--pnid:WYj16cIM8epXAY1Cmy0kuw-->送3个月<br data-page-node-id="Yyj1DV1CrcGyC9aLvloyRF"><!--pnid:aAIIFs8CSYbTDiAoMeFCBR-->满8000减800</td><td class="cp-final2" data-page-node-id="W3f4NdmPHiO7YV9HfAkNef"><!--pnid:76LfFBk9e9KBXWDBvotpMr-->6,760<span class="cp-saved" data-page-node-id="OyBAUj1UipbM52LG07n4dd"><!--pnid:VAmok6SAJJaNqbuh6L6OSn-->（已减 800）</span></td></tr><tr data-page-node-id="jbJyicj9Z3ARqyhPbNBpt0"><td data-page-node-id="U06O8JrWohLEzeQNkGlelF"><!--pnid:7Be8l4iZwsMSERD2P9jdZI-->4 年</td><td data-page-node-id="CRW94DL0G68niTQZ1OElka"><!--pnid:yhhFilJVMxdiMJ6ufaDoCc-->9 折</td><td data-page-node-id="M407clXicA4dTtGNs6B2eA"><!--pnid:KCONGy3gHArP2tWMCnJboI-->11,200</td><td class="cp-final" data-page-node-id="aPFeQtWn4OthndxBGUVLfI"><!--pnid:vEgXMVHzLoAoTOPxc2P1he-->9,520<span class="cp-saved" data-page-node-id="TCQqJBpvPnCIhGENCpzi6G"><!--pnid:tl0JDmsbNSm8OX3fyNYZKt-->（省 1,680）</span></td><td class="cp-promo" data-page-node-id="gYYrDX5Hc4P2DyvUrsbjVD"><!--pnid:A4MCRCkIsvogDBpQfdeM5E-->送3个月<br data-page-node-id="w0PevgQKRvt5zPVUxGaEfK"><!--pnid:BU4WXczllT7LcDBnJgynGF-->满8000减800</td><td class="cp-final2" data-page-node-id="GnqQzgGxh53TA4a0y4BnDZ"><!--pnid:SViS6EN4TWX8kF5OAfOBtF-->8,720<span class="cp-saved" data-page-node-id="2dBG7fqwPUDJQyFfnfAnmD"><!--pnid:nviWEE6VxiZ21WzHNT0cxt-->（已减 800）</span></td></tr><tr data-page-node-id="4REE7LV3CYzuepHl4VmPDz"><td data-page-node-id="ceXCv1O8ie2SU7p2rooSB6"><!--pnid:7k8rEBnzWQWMNGtymlAxZk-->5 年</td><td data-page-node-id="udxWYAQEfxrbxRBk8pYQlQ"><!--pnid:UcVGOnMakHITeuPcEk9sB8-->8 折</td><td data-page-node-id="e7L0g9zdxpraTRn2Wususx"><!--pnid:MAnzMynLbPBjmAnVWNhnLV-->14,000</td><td class="cp-final" data-page-node-id="EOb4V9PX8OGB0PKws5Cxgm"><!--pnid:mBJDef53vjzyfPXzViAWxe-->11,200<span class="cp-saved" data-page-node-id="etQbLaV2OjvhCeEBezuQFZ"><!--pnid:KrGFIXuHgCo7akOZgWlSX5-->（省 2,800）</span></td><td class="cp-promo" data-page-node-id="SVlM4wZUQFl1d9MxH2hkBy"><!--pnid:dMmuvTVwUFGiilCXXI0plh-->送5个月<br data-page-node-id="FIVGaL4P7U9zjsKcp8plz4"><!--pnid:GHTvrGgqRomto1o3vQooQw-->满8000减800</td><td class="cp-final2" data-page-node-id="0JJQHp0FTgST2H7YAfQwM0"><!--pnid:gZnMpx2C7vr1S1XQEGhTT1-->10,400<span class="cp-saved" data-page-node-id="3FOGdc9kJyjBEd93eZR1jT"><!--pnid:ENDlqkFpMkioG1zy7aNStk-->（已减 800）</span></td></tr></tbody></table><div class="cp-foot" data-page-node-id="ixi8GwYm1fHAMcoIYpP5EA"><div class="cp-foot-tip" data-page-node-id="DdIEAfHFjXzAGCGW4m7zDH"><!--pnid:pBt5kGw1fFqNygmz1ndtrC-->购买多年更优惠，优惠截止日：2026-10-31</div><img class="qr" src="data:image/png;base64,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" alt="微信二维码" data-page-node-id="vaCrv8KTXiHMP9H1CPA6Pn"></div></div><!--pnid:hDDFv4faoyRFGl5iPwyyat-->
+    <div class="modal-foot" data-page-node-id="5ciLEUhuDwNvptr2oVlFGZ"><!--pnid:WBui0mSFwdnA2q3as6G6J1-->
+      <button id="copyClose2" data-page-node-id="KuUTK83MIhJ9p8hOCvOLop"><!--pnid:hJbPeNrIgtaPsImAtKsNVI-->关闭</button><!--pnid:ETIwnzAFRW5ABxSP1ziBfO-->
+      <button class="primary" id="copyDo" data-page-node-id="J9oGV03GhIzdDXgXgGCkHF"><!--pnid:sUWLaRGC184JaeO4UVsjIJ-->复制</button><!--pnid:H7v8wtk4RxIilSqedeNWUu-->
+    </div><!--pnid:qwRCGSWhR8ZbzcW45hI2Bx-->
+  </div><!--pnid:nP2mMBDZHWpUkuBtsc8I5C-->
+</div><!--pnid:p3evgUZ8TW8qxl7h2L6bEw-->
+
+<script>
+/* ================= 配置 ================= */
+const DEFAULTS = {
+  productName: '精斗云',
+  productModule: '财务',
+  users: 1,
+  accounts: 3,
+  unitPrice: '798',
+  promoTitle: '节日特惠',
+  customerName: '',
+  footerTip: '购买多年更优惠，优惠截止日',
+  footerDate: '',
+  expiryDate: '',
+  plans: [
+    { name: '1 年', years: 1, discount: 100,  fixed: false, promo: '', service: '' },
+    { name: '2 年', years: 2, discount: 95,  fixed: false, promo: '', service: '' },
+    { name: '3 年', years: 3, discount: 90,  fixed: false, promo: '', service: '' },
+    { name: '4 年', years: 4, discount: 90,  fixed: false, promo: '', service: '' },
+    { name: '5 年', years: 5, discount: 80,  fixed: false, promo: '', service: '' }
+  ]
+};
+
+const state = JSON.parse(JSON.stringify(DEFAULTS));
+
+/* 节日特惠下拉选项 */
+const PROMO_OPTIONS = [
+  '送1个月',
+  '送2个月',
+  '送3个月',
+  '送4个月',
+  '送5个月',
+  '送6个月',
+  '满1500减150',
+  '满3000减300',
+  '满5000减500',
+  '满8000减800',
+  '满15000减1500',
+  '满30000减3000'
+];
+
+/* 各产品的默认用户数 / 账套数 / 默认年费（切换产品名称时自动带出） */
+const PRODUCT_SPEC = {
+  '精斗云':         { users: 1, accounts: 3, price: 798 },
+  '星辰标准版':   { users: 1, accounts: 2, price: 1500 },
+  '星辰专业版':   { users: 2, accounts: 2, price: 2800 },
+  '星辰旗舰版':   { users: 2, accounts: 3, price: 4000 },
+  'API接口':      { users: '', accounts: '', price: 500 }
+};
+
+/* 精斗云·财务模块 官方价格表：账套数(3/10/20) × 用户数(1-10) → 年费 */
+const JDY_FIN_PRICE = {
+  3:  [798, 1298, 1698, 2098, 2498, 2880, 3280, 3680, 4080, 4480],
+  10: [998, 1498, 1898, 2298, 2698, 3080, 3480, 3880, 4280, 4680],
+  20: [1298, 1798, 2198, 2598, 2998, 3380, 3780, 4180, 4580, 4980]
+};
+
+/* 星辰标准版 定价规则：起步价（含1用户/2账套）+ 每增1用户加价 + 每增1账套加价 */
+const XC_STD_RULE = {
+  '财务':        { base: 1500, baseUsers: 1, baseAcc: 2, perUser: 600, perAcc: 500, maxUsers: 10, maxAcc: 20 },
+  '进销存':      { base: 1800, baseUsers: 1, baseAcc: 2, perUser: 600, perAcc: 500, maxUsers: 10, maxAcc: 20 },
+  '财务+进销存': { base: 3300, baseUsers: 1, baseAcc: 2, perUser: 600, perAcc: 500, maxUsers: 10, maxAcc: 20 }
+};
+
+/* 星辰专业版 定价规则：起步价（含2用户/2账套）+ 每增1用户加价 + 每增1账套加价 */
+/* 「财务+报销」「进销存+报销」沿用报销模块基础价计费，报销部分暂不计入加价 */
+const XC_PRO_RULE = {
+  '财务':            { base: 2800, baseUsers: 2, baseAcc: 2, perUser: 800, perAcc: 800, maxUsers: 20, maxAcc: 20 },
+  '进销存':          { base: 3500, baseUsers: 2, baseAcc: 2, perUser: 800, perAcc: 800, maxUsers: 20, maxAcc: 20 },
+  '财务+进销存':     { base: 6300, baseUsers: 2, baseAcc: 2, perUser: 800, perAcc: 800, maxUsers: 20, maxAcc: 20 },
+  '财务+报销':       { base: 2800, baseUsers: 2, baseAcc: 2, perUser: 800, perAcc: 800, maxUsers: 20, maxAcc: 20 },
+  '进销存+报销':     { base: 3500, baseUsers: 2, baseAcc: 2, perUser: 800, perAcc: 800, maxUsers: 20, maxAcc: 20 }
+};
+
+/* 星辰旗舰版 定价规则：起步价（含2用户/3账套）+ 每增1用户/账套各加价 */
+/* perUserTiers：用户加价分段——第1段 2~10 用户按 1000/用户，第2段 11~20 用户按 800/用户 */
+const XC_FLAG_USER_TIERS = [{ upTo: 10, price: 1000 }, { upTo: 20, price: 800 }];
+const XC_FLAG_RULE = {
+  '财务':              { base: 4000,  baseUsers: 2, baseAcc: 3, perUser: 1000, perAcc: 1000, maxUsers: 20, maxAcc: 20,
+                         userTiers: XC_FLAG_USER_TIERS },
+  '进销存':            { base: 5000,  baseUsers: 2, baseAcc: 3, perUser: 1000, perAcc: 1000, maxUsers: 20, maxAcc: 20,
+                         userTiers: XC_FLAG_USER_TIERS },
+  '财务+进销存':       { base: 9000,  baseUsers: 2, baseAcc: 3, perUser: 1000, perAcc: 1000, maxUsers: 20, maxAcc: 20,
+                         userTiers: XC_FLAG_USER_TIERS },
+  '财务+进销存+生产':  { base: 13000, baseUsers: 2, baseAcc: 3, perUser: 1000, perAcc: 1000, maxUsers: 20, maxAcc: 20,
+                         userTiers: XC_FLAG_USER_TIERS },
+  '进销存+生产':       { base: 9000,  baseUsers: 2, baseAcc: 3, perUser: 1000, perAcc: 1000, maxUsers: 20, maxAcc: 20,
+                         userTiers: XC_FLAG_USER_TIERS }
+};
+
+/* 精斗云·财务：账套数可选 3/10/20，用户数 1-10 */
+function jdyOpts(){
+  return state.productName === '精斗云'
+    ? { users: [1,2,3,4,5,6,7,8,9,10], acc: [3,10,20] } : null;
+}
+/* 星辰系列按产品取定价规则（仅财务/进销存/财务+进销存三个模块有规则） */
+function xcRule(){
+  const table = state.productName === '星辰标准版' ? XC_STD_RULE
+              : state.productName === '星辰专业版' ? XC_PRO_RULE
+              : state.productName === '星辰旗舰版' ? XC_FLAG_RULE
+              : null;
+  const m = state.productModule || '';
+  const tier = BAOXIU_TIER(m);
+  return table ? (table[tier ? tier.base : m] || null) : null;
+}
+function xcOpts(rule){
+  if (!rule) return null;
+  return {
+    users: Array.from({length: rule.maxUsers}, (_, i) => i + 1),
+    acc:   Array.from({length: 19}, (_, i) => i + 2)
+  };
+}
+
+/* 是否命中精斗云·财务价格表 */
+/* 是否命中精斗云·财务价格表（仅财务模块有定价，其他模块无价格表） */
+function isJdyFin(){
+  return !!jdyOpts() && state.productModule === '财务';
+}
+/* 查精斗云·财务价格表：命中返回年费，否则返回 null */
+function jdyFinPrice(users, accounts){
+  const row = JDY_FIN_PRICE[accounts];
+  if (!row) return null;
+  const u = Math.round(users);
+  return (u >= 1 && u <= 10) ? row[u - 1] : null;
+}
+
+/* 用户加价（支持分段）：按起始用户数逐档累加，超过 10 用户的部分按该段单价计 */
+/* 例：旗舰版含2用户，第3~10个用户每个 1000 元，第11个用户起每个 800 元 */
+function userAddon(rule, u){
+  const tiers = rule.userTiers;
+  if (!tiers) return (u - rule.baseUsers) * rule.perUser;
+  let cost = 0;
+  for (let i = rule.baseUsers + 1; i <= u; i++) {
+    const t = tiers.find(x => i <= x.upTo) || tiers[tiers.length - 1];
+    cost += t.price;
+  }
+  return cost;
+}
+
+/* 用户单价的展示文案（用于提示当前规格下新增 1 个用户的收费） */
+function userUnitPrice(rule, u){
+  if (!rule) return 0;
+  const tiers = rule.userTiers;
+  if (!tiers) return rule.perUser;
+  const next = u + 1;
+  const t = tiers.find(x => next <= x.upTo) || tiers[tiers.length - 1];
+  return t.price;
+}
+
+/* 星辰系列年费 = 基础模块年费（起步价 + 用户加价 + 账套加价）+ 报销费用（如有） */
+/* 报销档位模块（「基础模块+报销N用户」）：基础模块仍按页面所选用户数/账套数计价，
+   报销费用按档位 N 单独叠加：10用户 1200/年，每增 10 用户 +600/年 */
+function xcPrice(rule, users, accounts){
+  if (!rule) return null;
+  const u = Math.round(users), a = Math.round(accounts);
+  if (u < rule.baseUsers || u > rule.maxUsers || a < rule.baseAcc || a > rule.maxAcc) return null;
+  const basePrice = rule.base + userAddon(rule, u) + (a - rule.baseAcc) * rule.perAcc;
+  const tier = BAOXIU_TIER(state.productModule || '');
+  return basePrice + (tier ? baoxiuFee(tier.users) : 0);
+}
+
+/* 按当前产品/模块重建用户数、账套数选项（含可选取值范围），并校正当前值 */
+/* 按产品重建「产品模块」下拉选项：精斗云只有财务模块，星辰系列保留全部模块 */
+const ALL_MODULES = ['财务','进销存','生产','报销','发票','财务+进销存','财务+进销存+生产',
+  '财务+报销','财务+发票提取','进销存+报销','进销存+发票','进销存+生产','进销存+生产+报销',
+  '财务+进销存+生产+报销','财务+进销存+生产+报销+发票'];
+/* 各产品可选的模块范围：精斗云仅财务；星辰标准版仅财务/进销存/财务+进销存（有定价规则的模块）；专业版、旗舰版保留全部 */
+/* 报销档位：10 ~ 60 用户，每 10 用户一档 */
+const BAOXIU_TIERS = [10, 20, 30, 40, 50, 60];
+/* 把基础模块展开为「基础模块 + 各报销档位」 */
+function withBaoxiu(bases){
+  const list = [];
+  bases.forEach(b => BAOXIU_TIERS.forEach(n => list.push(b + '+报销' + n + '用户')));
+  return list;
+}
+const PRODUCT_MODULES = {
+  '精斗云':       ['财务'],
+  '星辰标准版': ['财务', '进销存', '财务+进销存'],
+  '星辰专业版': ['财务', '进销存', '财务+进销存'].concat(
+                     withBaoxiu(['财务', '进销存', '财务+进销存'])),
+  '星辰旗舰版': ['财务', '进销存', '财务+进销存', '财务+进销存+生产', '进销存+生产'].concat(
+                     withBaoxiu(['财务', '进销存', '财务+进销存', '财务+进销存+生产', '进销存+生产'])),
+  'API接口':    ['开发接口']
+};
+/* 报销档位模块 → 基础模块 + 报销用户档位 N（如「财务+进销存+报销20用户」→ base=财务+进销存, users=20） */
+function BAOXIU_TIER(m){
+  const x = String(m || '').match(/^(.+?)\+报销(\d+)用户$/);
+  return x ? { base: x[1], users: +x[2] } : null;
+}
+/* 报销模块年费：10用户 1200 元/年，之后每增加 10 个用户（即每档）+600 元/年 */
+function baoxiuFee(users){
+  const u = Math.max(10, Math.round(users) || 10);
+  return 1200 + (Math.ceil(u / 10) - 1) * 600;
+}
+function syncModuleOptions(){
+  const sel = document.getElementById('productModule');
+  const list = PRODUCT_MODULES[state.productName] || ALL_MODULES;
+  const cur = sel.value || state.productModule;
+  if (Array.from(sel.options).map(o => o.value).join('|') === list.join('|')) return;
+  sel.innerHTML = list.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+  const keep = list.includes(cur) ? cur : list[0];
+  sel.value = keep;
+  state.productModule = keep;
+}
+
+function syncJdyOptions(){
+  const uEl = document.getElementById('users');
+  const aEl = document.getElementById('accounts');
+  // API接口：用户数/账套数无意义，下拉清空为单一空选项，保持为空
+  if (state.productName === 'API接口') {
+    uEl.innerHTML = '<option value=""></option>';
+    aEl.innerHTML = '<option value=""></option>';
+    uEl.value = ''; aEl.value = '';
+    state.users = ''; state.accounts = '';
+    return;
+  }
+  const rule = xcRule();
+  const opt = jdyOpts() || xcOpts(rule);
+  const minU = rule ? rule.baseUsers : 1;
+
+  const build = (sel, from, to, allow) => {
+    const cur = parseNum(sel.value) || from;
+    sel.innerHTML = '';
+    for (let i = from; i <= to; i++) {
+      if (allow && !allow.includes(i)) continue;
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = i + (sel.id === 'users' ? ' 用户' : ' 账套');
+      sel.appendChild(o);
+    }
+    const vals = Array.from(sel.options).map(o => +o.value);
+    // 当前值仍可选则保留；否则优先回落到起步规格，再退到最接近的合法值
+    const keep = vals.includes(cur) ? cur : (vals.includes(from) ? from
+      : vals.reduce((a, b) => Math.abs(b - cur) < Math.abs(a - cur) ? b : a, vals[0]));
+    sel.value = String(keep);
+    return keep;
+  };
+
+  const nu = build(uEl, minU, 20, opt ? opt.users : null);
+  const na = build(aEl, 2, 20, opt ? opt.acc : null);
+  if (nu !== state.users) state.users = nu;
+  if (na !== state.accounts) state.accounts = na;
+}
+
+/* 按当前规则自动带出年费（精斗云·财务定价表 / 星辰起步价+加价）；返回是否命中 */
+function applyAutoPrice(){
+  let price = null;
+  if (isJdyFin()) {
+    price = jdyFinPrice(state.users, state.accounts);
+  } else {
+    price = xcPrice(xcRule(), state.users, state.accounts);
+  }
+  if (price != null) {
+    state.unitPrice = price;
+    document.getElementById('unitPrice').value = String(price);
+  }
+  syncPriceWidth();
+  return price != null;
+}
+
+/* 年费下方的单价提示：星辰旗舰版 11 用户起每增 1 用户按 800/年计（仅提示，打印时隐藏） */
+/* 年费输入框宽度按当前金额自适应（含提示文字宽度），最窄与其它字段一致 *//* 年费输入框宽度按当前金额自适应（含提示文字宽度），最窄与其它字段一致 */
+function syncPriceWidth(){
+  const field = document.getElementById('unitPrice').closest('.field');
+  const val = document.getElementById('unitPrice').value || '0';
+  if (!__measureCtx) __measureCtx = document.createElement('canvas').getContext('2d');
+  __measureCtx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  const wNum = Math.ceil(__measureCtx.measureText(val).width);
+  // 金额宽 + 左右内边距(24) + 余量(30)，最窄 115px
+  const w = Math.max(115, wNum + 54);
+  field.style.width = w + 'px';
+  field.style.flex = '0 0 auto';
+}
+
+/* 各产品的赠送时长规则（按购买年限自动填充节日特惠） */
+const GIFT_RULES = {
+  '精斗云':         years => years >= 3 ? 3 : years,          // 1年送1个月，2年送2个月，3年及以上送3个月
+  '星辰标准版':   years => ({1:1, 2:2, 3:3, 4:3, 5:5})[years],  // 1年1、2年2、3年3、4年3、5年5
+  '星辰专业版':   years => ({1:1, 2:2, 3:3, 4:3, 5:5})[years],
+  '星辰旗舰版':   years => ({1:1, 2:2, 3:3, 4:3, 5:5})[years]
+};
+
+/* 按当前产品自动填充节日特惠（赠送时长） */
+function autoFillGift(){
+  const rule = GIFT_RULES[state.productName];
+  if (!rule) return;
+  state.plans.forEach(p => {
+    const months = rule(p.years);
+    if (months) p.promo = '送' + months + '个月';
+  });
+  syncPromoVisibility();
+}
+
+/* ================= 工具函数 ================= */
+function parseNum(v){
+  if (typeof v === 'number') return v;
+  const n = parseFloat(String(v).replace(/[^\d.\-]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+function fmt(n){
+  const r = Math.round(n * 100) / 100;
+  return r.toLocaleString('zh-CN', {minimumFractionDigits: Number.isInteger(r)?0:2, maximumFractionDigits:2});
+}
+function fmtShort(n){
+  return Math.floor(n).toLocaleString('zh-CN');
+}
+function fmtNote(n){
+  return String(Math.floor(n));
+}
+/* 有效折扣：API接口不打折（折后价=原价），其余产品按方案自带折扣 */
+function getDiscount(p){
+  return state.productName === 'API接口' ? 100 : p.discount;
+}
+/* 折扣文案：API接口完全不显示折扣文字（含「不打折」），其余照常 */
+function discountNote(years, d, saved){
+  if (state.productName === 'API接口') return '';
+  if (d >= 100) return '不打折';
+  const label = d % 10 === 0 ? d / 10 : d;
+  return `${years}年${label}折省${fmtNote(saved)}`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ================= 渲染表格 ================= */
+function render(){
+  // 年费为空时按 0 计算，表格价格全部显示 0
+  const baseYear = parseNum(state.unitPrice);
+
+  const tb = document.getElementById('planBody');
+  tb.innerHTML = '';
+
+  // API接口：隐藏「软件原价」列，「软件折后价」表头改为「接口费用」
+  const isApi = state.productName === 'API接口';
+  document.body.classList.toggle('api-mode', isApi);
+  const thDisc = document.querySelector('.th-disc');
+  if (thDisc) thDisc.textContent = isApi ? '接口费用' : '软件折后价';
+
+  // 计算每个方案
+  // 表头标题为「节日特惠」（默认项）时，赠送时长与满减不显示，满减不参与计算
+  const promoOff = (state.promoTitle || '节日特惠') === '节日特惠';
+
+  const rows = state.plans.map(p => {
+    const orig = baseYear * p.years;
+    // 折后价 = 原价 − 省额整数（省额先截断取整，再从原价中扣除，保证两者口径一致）
+    const rdv = getDiscount(p);
+    const savedInt = Math.floor(orig * (100 - rdv) / 100);
+    const final = orig - savedInt;
+    // 最终价：折后价减去达标满减（多个满减达标时取减额最高的一项，不叠加）
+    let deduct = 0;
+    if (!promoOff) {
+      for (const m of (p.promo || '').matchAll(/满(\d+(?:\.\d+)?)减(\d+(?:\.\d+)?)/g)) {
+        if (orig >= parseNum(m[1])) deduct = Math.max(deduct, parseNum(m[2]));
+      }
+    }
+    const serviceAmt = parseNum(p.service);
+    return { ...p, orig, final, deduct, serviceAmt, finalPrice: final - deduct + serviceAmt };
+  });
+
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+
+    // 折扣显示：折数（10 折显示为「不打折」）
+    const rd = getDiscount(r);
+    const zheNum = rd / 10;
+    const zheText = rd >= 100
+      ? '不打折'
+      : zheNum.toFixed(zheNum*10 % 10 === 0 ? 0 : 1) + ' 折';
+
+    // 节省金额 = 原价 - 折后价
+    const saved = r.orig - r.final;
+    const savedText = discountNote(r.years, rd, saved);
+
+    // 最终价单元格：有满减时显示减后金额，无满减时等于折后价
+    const finalCell = r.deduct > 0
+      ? `<span class="num-finalp">${fmtShort(r.finalPrice)}</span><span class="num-cut">（已减 ${fmtShort(r.deduct)}）</span>`
+      : `<span class="num-finalp">${fmtShort(r.finalPrice)}</span>`;
+
+    tr.innerHTML = `
+      <td class="cell-period"><span class="period-text">${esc(r.name)}</span></td>
+      <td class="cell-orig"><span class="num-price">${fmtShort(r.orig)}</span></td>
+      <td class="cell-final"><span class="num-final">${fmtShort(r.final)}</span><span class="num-saved">${savedText}</span></td>
+      <td class="cell-promo">
+        <button type="button" class="promo-btn${!promoOff && r.promo ? ' has-val' : ''}" data-promo="${i}" title="点击选择（可多选）">${promoOff ? '' : esc(r.promo || '请选择')}</button>
+        <span class="promo-text">${promoOff ? '' : esc(r.promo || '').replace(/、/g, '<br>')}</span>
+      </td>
+      <td class="cell-service"><input type="text" class="service-input" data-service="${i}" value="${esc(r.service || '')}" inputmode="decimal" placeholder=""></td>
+      <td class="cell-finalp" data-base="${r.final - r.deduct}">${finalCell}</td>
+      <td class="col-op"><button class="del-btn" data-del="${i}" title="删除该行">✕</button></td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  // 节日特惠全部未选择时，打印/导出隐藏该列；无满减时隐藏最终价列
+  syncPromoVisibility();
+
+  bindInputs(rows);
+
+  // 移动端：新渲染的行内下拉也要套上自定义面板包裹层
+  if (window.wrapSelects) wrapSelects();
+}
+
+/* 节日特惠是否全部为空 → 给 body 加 no-promo 类；特惠列无具体内容显示 → no-final 类（隐藏最终价列） */
+function syncPromoVisibility(){
+  const promoOff = (state.promoTitle || '节日特惠') === '节日特惠';
+  const empty = promoOff || !state.plans.some(p => (p.promo || '').trim() !== '');
+  document.body.classList.toggle('no-promo', empty);
+  // 只有特惠中勾选了满减（且标题非默认「节日特惠」）时，才显示最终价列
+  const showFinal = (!promoOff && state.plans.some(p => /满\d+(?:\.\d+)?减\d+(?:\.\d+)?/.test(p.promo || '')))
+    || state.plans.some(p => (p.service || '').trim() !== '');
+  document.body.classList.toggle('no-final', !showFinal);
+  // 全部服务费未填写时，打印/导出隐藏服务费列（屏幕上仍保留输入框）
+  const hasServiceAny = state.plans.some(p => (p.service || '').trim() !== '');
+  document.body.classList.toggle('no-service', !hasServiceAny);
+}
+
+/* ================= 绑定输入 ================= */
+function bindInputs(){
+  // 服务费：手动填写金额，实时计入最终价（最终价 = 折后价 − 满减 + 服务费）
+  // 宽度随内容自适应：等宽数字下按字符数计算，留 padding 余量，上限 20ch 避免撑破单元格
+  const autosizeService = inp => { inp.style.width = '100%'; };
+  document.querySelectorAll('[data-service]').forEach(inp => {
+    autosizeService(inp);
+    inp.oninput = () => {
+      const idx = +inp.dataset.service;
+      state.plans[idx].service = inp.value;
+      autosizeService(inp);
+      const cell = inp.closest('tr').querySelector('.cell-finalp');
+      const numEl = cell && cell.querySelector('.num-finalp');
+      if (numEl) numEl.textContent = fmtShort(parseNum(cell.dataset.base) + parseNum(inp.value));
+      syncPromoVisibility();
+    };
+  });
+
+  // 删除行
+  document.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = () => {
+      const i = +btn.dataset.del;
+      if (state.plans.length <= 1) { alert('至少保留一个方案'); return; }
+      state.plans.splice(i, 1);
+      render();
+    };
+  });
+
+  // 节日特惠：点击打开多选面板（绑定在 openMultiPicker 上，见文件末尾）
+}
+
+/* ================= 节日特惠多选面板 ================= */
+let __multiIdx = -1;          // 当前行索引
+const __multiSet = new Set(); // 临时勾选集合
+
+/* 计算某行原价达标的最划算满减（减额最高的一项），无则返回 null */
+function findBestDeduct(years){
+  const orig = parseNum(state.unitPrice) * (years || 1);
+  let best = null;
+  PROMO_OPTIONS.forEach(o => {
+    const m = o.match(/^满(\d+(?:\.\d+)?)减(\d+(?:\.\d+)?)$/);
+    if (m && orig >= parseNum(m[1])) {
+      if (!best || parseNum(m[2]) > parseNum(best.match(/减(\d+(?:\.\d+)?)$/)[1])) best = o;
+    }
+  });
+  return best;
+}
+
+/* 自动应用最划算满减：原价达标档位中减额最高的一项，直接显示到节日特惠框 */
+function autoApplyBest(i){
+  const best = findBestDeduct(state.plans[i].years);
+  if (!best) {
+    // 没有达标满减：打开面板让用户手动选择（赠送类等）
+    openMultiPicker(i);
+    return;
+  }
+  state.plans[i].promo = best;
+  syncPromoVisibility();
+  render();  // 重绘：按钮显示满减内容，最终价同步更新
+}
+
+/* 输入年费后按规则默认填充：赠送时长 + 达标满减（两者共存，顿号连接） */
+function autoFillAll(){
+  autoFillGift();
+  state.plans.forEach(p => {
+    const best = findBestDeduct(p.years);
+    if (best && !(p.promo || '').includes('满')) {
+      p.promo = p.promo ? p.promo + '、' + best : best;
+    }
+  });
+  syncPromoVisibility();
+}
+
+function openMultiPicker(i){
+  __multiIdx = i;
+  __multiSet.clear();
+  const cur = (state.plans[i].promo || '').split('、').filter(Boolean);
+  cur.forEach(v => __multiSet.add(v));
+
+  // 自动勾选：原价达到门槛的满减中，只勾选减额最高（最划算）的一项，可手动更换
+  const orig = parseNum(state.unitPrice) * (state.plans[i].years || 1);
+  let best = null;
+  PROMO_OPTIONS.forEach(o => {
+    const m = o.match(/^满(\d+(?:\.\d+)?)减(\d+(?:\.\d+)?)$/);
+    if (m && orig >= parseNum(m[1])) {
+      if (!best || parseNum(m[2]) > parseNum(best.match(/减(\d+(?:\.\d+)?)$/)[1])) best = o;
+    }
+  });
+  if (best) __multiSet.add(best);
+
+  document.getElementById('multiTitle').textContent = '节日特惠（可多选）';
+  renderMultiList();
+  document.getElementById('multiMask').classList.add('show');
+}
+function renderMultiList(){
+  const list = document.getElementById('multiList');
+  list.innerHTML = PROMO_OPTIONS.map(o => {
+    const on = __multiSet.has(o);
+    return '<div class="pick-opt' + (on ? ' on' : '') + '" data-v="' + esc(o) + '">' +
+           '<span>' + esc(o) + '</span><span class="box">✓</span></div>';
+  }).join('');
+  const cur = list.querySelector('.pick-opt.on');
+  if (cur) list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2);
+  else list.scrollTop = 0;
+}
+function applyMulti(){
+  const val = PROMO_OPTIONS.filter(o => __multiSet.has(o)).join('、');
+  const i = __multiIdx;
+  if (state.plans[i]) state.plans[i].promo = val;
+
+  // 清空任意一行的节日特惠时，其余行的节日特惠一并清空
+  if (val === '') {
+    let cleared = false;
+    state.plans.forEach((p, j) => {
+      if (j !== i && (p.promo || '') !== '') { p.promo = ''; cleared = true; }
+    });
+    if (cleared) {
+      document.getElementById('multiMask').classList.remove('show');
+      render();
+      return;
+    }
+  }
+
+  // 同步按钮文字与打印用的文字副本，并重绘（更新最终价）
+  const btn = document.querySelector('.promo-btn[data-promo="' + i + '"]');
+  if (btn) {
+    btn.textContent = val || '请选择';
+    btn.classList.toggle('has-val', !!val);
+  }
+  const td = document.querySelector('.promo-btn[data-promo="' + i + '"]')?.closest('.cell-promo');
+  if (td) td.querySelector('.promo-text').innerHTML = esc(val || '').replace(/、/g, '<br>');
+  syncPromoVisibility();
+  document.getElementById('multiMask').classList.remove('show');
+  render();   // 重绘以刷新最终价（面板已关闭，不会丢焦点）
+}
+
+/* ================= 事件 ================= */
+document.getElementById('print').onclick = () => window.print();
+
+/* 复制文本：先生成报价文本弹出预览，再一键复制 */
+let __copyText = '';
+let __copyLines = [];
+
+/* 按显示宽度补空格（中文/全角算 2，其他算 1），右对齐 */
+function zhLen(s){
+  let w = 0;
+  for (const ch of String(s)) w += ch.charCodeAt(0) > 0xFF ? 2 : 1;
+  return w;
+}
+function padStartZh(s, width){
+  s = String(s);
+  const pad = Math.max(0, width - zhLen(s));
+  return ' '.repeat(pad) + s;
+}
+function padEndZh(s, width){
+  s = String(s);
+  const pad = Math.max(0, width - zhLen(s));
+  return s + ' '.repeat(pad);
+}
+
+document.getElementById('copy').onclick = () => {
+  const base = parseNum(state.unitPrice);
+  const specText = (state.users || state.accounts)
+    ? '　规格：' + (state.users || '') + '用户 / ' + (state.accounts || '') + '账套' : '';
+  const meta = '产品：' + state.productName + '　模块：' + state.productModule + specText;
+
+  // 纯文本（用于复制到剪贴板）
+  const lines = [];
+  lines.push(headerFullTitle());
+  lines.push(meta);
+  lines.push('');
+
+  // 优惠活动列：仅在有填写内容时追加，避免破坏纯文本对齐
+  // 表头标题为「节日特惠」（默认项）时，赠送时长与满减不显示，满减不参与计算
+  const promoOff = (state.promoTitle || '节日特惠') === '节日特惠';
+  const promoList = state.plans.map(p => promoOff ? '' : (p.promo || '').trim());
+  const hasPromo = promoList.some(v => v !== '');
+  // 节日特惠表头标题（可由表头下拉切换）
+  const promoTitle = state.promoTitle || '节日特惠';
+  // 最终价：仅当特惠中勾选了满减时才显示该列（无达标满减时等于折后价）
+  const finalInfo = state.plans.map(p => {
+    const orig = base * p.years;
+    const rdv2 = getDiscount(p);
+    const f = orig - Math.floor(orig * (100 - rdv2) / 100);
+    let deduct = 0;
+    if (!promoOff) {
+      for (const m of (p.promo || '').matchAll(/满(\d+(?:\.\d+)?)减(\d+(?:\.\d+)?)/g)) {
+        if (orig >= parseNum(m[1])) deduct = Math.max(deduct, parseNum(m[2]));
+      }
+    }
+    const serviceAmt = parseNum(p.service);
+    return { deduct, serviceAmt, finalPrice: f - deduct + serviceAmt };
+  });
+  const hasFinal = (!promoOff && promoList.some(v => /满\d+(?:\.\d+)?减\d+(?:\.\d+)?/.test(v)))
+    || state.plans.some(p => (p.service || '').trim() !== '');
+  // 固定列宽，保证表头与每一行完全对齐（“折后价”含括号省额，取固定 11）
+  const W1 = 11, W3 = 10, W5 = 20, W4 = hasPromo
+    ? Math.max(12, zhLen(promoTitle), ...promoList.map(v => zhLen(v))) + 2 : 0;
+  const W6 = hasFinal ? Math.max(12, ...finalInfo.map(x => zhLen(fmtShort(x.finalPrice)))) + 2 : 0;
+  const hasService = state.plans.some(p => (p.service || '').trim() !== '');
+  const W7 = 8;
+  // API接口：纯文本去掉「软件原价」列，「软件折后价」改「接口费用」
+  const isApi = state.productName === 'API接口';
+
+  const headerLine =
+    padEndZh('年限', W1) +
+    (isApi ? '' : padStartZh('软件原价', W3) + '  ') +
+    padStartZh(isApi ? '接口费用' : '软件折后价', W5) + '  ' +
+    (hasPromo ? padEndZh(promoTitle, W4) : '') +
+    (hasService ? '  ' + padStartZh('服务费', W7) : '') +
+    (hasFinal ? '  ' + padStartZh('最终价', W6) : '');
+  const tableW = zhLen(headerLine);
+  const centerIn = s => {
+    const lead = Math.max(0, Math.floor((tableW - zhLen(s)) / 2));
+    return ' '.repeat(lead) + s;
+  };
+  const topTipText = state.expiryDate ? '金蝶软件到期日：' + state.expiryDate : '';
+  if (topTipText) lines.push(topTipText);
+  lines.push(centerIn(headerLine));
+
+  // 预览用的表格行
+  const previewRows = [];
+
+  state.plans.forEach((p, i) => {
+    const orig = base * p.years;
+    const pd = getDiscount(p);
+    const saved = Math.floor(orig * (100 - pd) / 100);
+    const final = orig - saved;
+    const zhe = pd >= 100 ? '不打折' : (pd/10).toFixed(pd%10===0?0:1) + ' 折';
+    const noteText = discountNote(p.years, pd, saved);
+    const finalCell = fmtShort(final) + (noteText ? ' ' : '') + noteText;
+    const fi = finalInfo[i];
+    lines.push(centerIn(
+      padEndZh(p.name, W1) +
+      (isApi ? '' : padStartZh(fmtShort(orig), W3) + '  ') +
+      padStartZh(finalCell, W5) + '  ' +
+      (hasPromo ? padEndZh(promoList[i] || '', W4) : '') +
+      (hasService ? '  ' + padStartZh(p.service || '', W7) : '') +
+      (hasFinal ? '  ' + padStartZh(fmtShort(fi.finalPrice), W6) : '')
+    ));
+    previewRows.push([p.name, fmtShort(orig), fmtShort(final), noteText || '—', promoList[i] || '', p.service || '', fmtShort(fi.finalPrice), fi.deduct > 0 ? fmtShort(fi.deduct) : '']);
+  });
+  lines.push('');
+  lines.push((state.footerTip || '') + (state.footerDate ? '：' + state.footerDate : ''));
+  __copyLines = lines;
+  __copyText = lines.join('\n');
+
+  // 弹窗预览：用真实表格，列自动严格对齐并居中
+  const body = document.getElementById('copyPreview');
+  body.innerHTML =
+    '<div class="cp-title">尊贵的' + ((state.customerName || '').trim() ? '<span class="cp-cust">' + esc(state.customerName.trim()) + '</span>' : '') + '金蝶VIP客户报价</div>' +
+    '<div class="cp-block' + (hasPromo ? '' : ' no-promo') + '">' +
+    (topTipText ? '<div class="cp-top-tip">' + esc(topTipText) + '</div>' : '') +
+    '<div class="cp-meta">' + esc(meta) + '</div>' +
+    '<table class="cp-table cols-' + ((isApi ? 2 : 3) + (hasPromo?1:0) + (hasService?1:0) + (hasFinal?1:0)) + (hasPromo ? '' : ' no-promo-col') + '">' +
+      '<thead><tr><th>年限</th>' + (isApi ? '' : '<th>软件原价</th>') + '<th>' + (isApi ? '接口费用' : '软件折后价') + '</th>' +
+        (hasPromo ? '<th>' + esc(promoTitle) + '</th>' : '') +
+        (hasService ? '<th>服务费</th>' : '') +
+        (hasFinal ? '<th>最终价</th>' : '') + '</tr></thead>' +
+      '<tbody>' +
+        previewRows.map(r =>
+          '<tr><td>' + esc(r[0]) + '</td>' + (isApi ? '' : '<td>' + esc(r[1]) + '</td>') +
+          '<td class="cp-final">' + esc(r[2]) + (r[3] !== '—' ? '<span class="cp-saved">' + esc(r[3]) + '</span>' : '') + '</td>' +
+          (hasPromo ? '<td class="cp-promo">' + esc(r[4]).replace(/、/g, '<br>') + '</td>' : '') +
+          (hasService ? '<td class="cp-service">' + (r[5] ? esc(r[5]) : '') + '</td>' : '') +
+          (hasFinal ? '<td class="cp-final2">' + (r[6] ? esc(r[6]) + (r[7] ? '<span class="cp-saved">（已减 ' + esc(r[7]) + '）</span>' : '') : '—') + '</td>' : '') + '</tr>'
+        ).join('') +
+      '</tbody>' +
+    '</table>' +
+    '</div>' +
+    '<div class="cp-foot">' +
+      '<div class="cp-foot-tip">' + esc((state.footerTip || '') + (state.footerDate ? '：' + state.footerDate : '')) + '</div>' +
+      '<img class="qr" src="data:image/png;base64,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" alt="微信二维码">' +
+    '</div>';
+
+  document.getElementById('copyMask').classList.add('show');
+  const btn = document.getElementById('copyDo');
+  btn.textContent = '复制';
+  btn.disabled = false;
+  setTimeout(() => { body.scrollTop = 0; }, 30);
+};
+
+/* 关闭弹窗 */
+function closeCopy(){
+  document.getElementById('copyMask').classList.remove('show');
+}
+document.getElementById('copyClose').onclick = closeCopy;
+document.getElementById('copyClose2').onclick = closeCopy;
+document.getElementById('copyMask').onclick = e => {
+  if (e.target.id === 'copyMask') closeCopy();
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCopy();
+});
+
+/* 弹窗内「复制」按钮 */
+document.getElementById('copyDo').onclick = async () => {
+  const btn = document.getElementById('copyDo');
+  const done = () => {
+    btn.textContent = '已复制 ✓';
+    btn.disabled = true;
+    setTimeout(closeCopy, 800);
+  };
+  try {
+    await navigator.clipboard.writeText(__copyText);
+    done();
+  } catch (e) {
+    // 退回到临时 textarea + execCommand（file:// 等非安全上下文）
+    const ta = document.createElement('textarea');
+    ta.value = __copyText;
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    if (ok) { done(); }
+    else { btn.textContent = '复制失败，请手动选择'; }
+  }
+};
+
+/* 金蝶软件到期日 → 打印/导出纯文字副本同步（全局，供输入、清空、恢复默认共同调用） */
+function syncExpiryPrintLine(){
+  const el = document.querySelector('.expiry-print-line');
+  if (el) el.textContent = state.expiryDate ? '金蝶软件到期日：' + state.expiryDate : '';
+}
+
+/* 完整标题：尊贵的 + 客户名称（手输，可空） + 金蝶VIP客户报价 */
+function headerFullTitle(){
+  return '尊贵的' + (state.customerName || '').trim() + '金蝶VIP客户报价';
+}
+
+/* 恢复默认：重置参数与方案，并把下拉框、输入框同步回默认值 */
+document.getElementById('reset').onclick = () => {
+  if (!confirm('确定恢复默认参数与方案？')) return;
+  Object.assign(state, JSON.parse(JSON.stringify(DEFAULTS)));
+  // 恢复默认时截止日期重新自动填充为本月月底（避免复制文本/导出中日期缺失）
+  // 先把下拉框写回默认值，再重建选项——否则 syncJdyOptions 会保留页面当前的用户数/账套数
+  document.getElementById('productName').value = state.productName;
+  document.getElementById('productModule').value = state.productModule;
+  document.getElementById('users').value = String(state.users);
+  document.getElementById('accounts').value = String(state.accounts);
+  syncModuleOptions();
+  syncJdyOptions();
+  // 重建后再次回写默认值，确保用户数/账套数严格恢复默认
+  document.getElementById('users').value = String(state.users);
+  document.getElementById('accounts').value = String(state.accounts);
+  document.getElementById('unitPrice').value = state.unitPrice;
+  document.getElementById('expiryDate').value = state.expiryDate;
+  syncExpiryPrintLine();
+  // 客户名称回写为空
+  {
+    const custEl2 = document.querySelector('header h1.main-title .customer-name');
+    if (custEl2) custEl2.textContent = '';
+  }
+  syncPriceWidth();
+  syncPromoTitle();
+  autoFillAll();
+  // 截止日期按默认规则重新填充：本月月底，并同步底部文字
+  {
+    const fdEl = document.getElementById('footerDate');
+    const now = new Date();
+    const eom = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const mm = String(eom.getMonth() + 1).padStart(2, '0');
+    const dd = String(eom.getDate()).padStart(2, '0');
+    state.footerDate = eom.getFullYear() + '-' + mm + '-' + dd;
+    fdEl.value = state.footerDate;
+    const ftTextEl = document.querySelector('.qr-date-text');
+    if (ftTextEl) ftTextEl.textContent = (state.footerTip || '') + '：' + state.footerDate;
+  }
+  render();
+};
+
+/* 产品模块字段宽度按选中文字实际像素宽度自适应（导出时用于自动换行） */
+let __measureCtx = null;
+function syncModuleWidth(){
+  const field = document.getElementById('productModule').closest('.field');
+  const text = state.productModule || '';
+  if (!__measureCtx) __measureCtx = document.createElement('canvas').getContext('2d');
+  __measureCtx.font = '600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  // 文字宽 + 左右内边距(24) + 下拉箭头区(34) + 边框(2)
+  const w = Math.ceil(__measureCtx.measureText(text).width) + 60;
+  const px = Math.max(115, w);
+  field.style.width = px + 'px';
+  // 同步分档标记（供导出逻辑参考）
+  field.dataset.w = px > 250 ? '290' : (px > 170 ? '210' : '140');
+}
+
+/* 产品信息：下拉框 + 年费输入（可手动填金额） */
+function bindBase(){
+  // 年费输入：手动填写金额，实时重算；重新输入时按规则默认填充赠送时长 + 满减
+  const up = document.getElementById('unitPrice');
+  up.oninput = () => {
+    state.unitPrice = parseNum(up.value);
+    state.plans.forEach(p => { p.promo = ''; });  // 先清空旧值
+    autoFillAll();                                // 再按新原价默认填充
+    render();
+    syncPriceWidth();                             // 年费框宽度随金额自适应
+    const back = document.getElementById('unitPrice');
+    back.focus();
+    back.setSelectionRange(back.value.length, back.value.length);
+  };
+
+  // 产品名称下拉：切换时产品模块恢复默认（「财务」），并带出该产品的默认用户数 / 账套数 / 默认年费
+  const pn = document.getElementById('productName');
+  pn.onchange = () => {
+    state.productName = pn.value;
+    // 产品模块恢复默认：回落到 DEFAULTS.productModule（财务），并按产品重建模块选项
+    state.productModule = DEFAULTS.productModule;
+    document.getElementById('productModule').value = state.productModule;
+    syncModuleOptions();
+    syncModuleWidth();
+    syncJdyOptions();
+    const preset = PRODUCT_SPEC[pn.value];
+    if (preset) {
+      state.users = preset.users;
+      state.accounts = preset.accounts;
+      document.getElementById('users').value = String(preset.users);
+      document.getElementById('accounts').value = String(preset.accounts);
+      // 年费按产品默认价自动带出
+      state.unitPrice = preset.price;
+      document.getElementById('unitPrice').value = String(preset.price);
+    }
+    // 精斗云·财务：年费按价格表带出（覆盖产品默认价）
+    applyAutoPrice();
+    // 切换产品：年限方案恢复默认（1~5年，含折扣），特惠与服务费一并清空
+    state.plans = JSON.parse(JSON.stringify(DEFAULTS.plans));
+    autoFillAll();
+    render();
+  };
+
+  // 产品模块下拉：精斗云·财务按价格表带出年费，其他模块年费清零
+  const pm = document.getElementById('productModule');
+  pm.onchange = () => {
+    state.productModule = pm.value;
+    syncModuleWidth();
+    if (!applyAutoPrice()) {
+      state.unitPrice = '';
+      document.getElementById('unitPrice').value = '';
+    }
+    state.plans.forEach(p => { p.promo = ''; });
+    autoFillAll();
+    render();
+  };
+
+  // 用户数下拉：精斗云·财务按价格表带出年费，其他情况年费清零
+  const uEl = document.getElementById('users');
+  uEl.onchange = () => {
+    state.users = parseNum(uEl.value) || 1;
+    if (!applyAutoPrice()) {
+      state.unitPrice = '';
+      document.getElementById('unitPrice').value = '';
+    }
+    state.plans.forEach(p => { p.promo = ''; });
+    autoFillAll();
+    render();
+  };
+
+  // 账套数下拉：精斗云·财务按价格表带出年费，其他情况年费清零
+  const aEl = document.getElementById('accounts');
+  aEl.onchange = () => {
+    state.accounts = parseNum(aEl.value) || 1;
+    if (!applyAutoPrice()) {
+      state.unitPrice = '';
+      document.getElementById('unitPrice').value = '';
+    }
+    state.plans.forEach(p => { p.promo = ''; });
+    autoFillAll();
+    render();
+  };
+
+  // 底部提示语：可编辑文本框 + 可选截止日期，复制文本 / 打印导出时使用
+  const ft = document.getElementById('footerTip');
+  const fd = document.getElementById('footerDate');
+  const ftText = document.querySelector('.qr-date-text');
+  const footerFull = () => (state.footerTip || '') + (state.footerDate ? '：' + state.footerDate : '');
+  const syncDateText = () => { if (ftText) ftText.textContent = footerFull(); };
+  ft.oninput = () => { state.footerTip = ft.value; syncDateText(); };
+  // 日期默认为本月月底（仅初始为空时自动填充）
+  if (!state.footerDate) {
+    const now = new Date();
+    const eom = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const mm = String(eom.getMonth() + 1).padStart(2, '0');
+    const dd = String(eom.getDate()).padStart(2, '0');
+    state.footerDate = eom.getFullYear() + '-' + mm + '-' + dd;
+    fd.value = state.footerDate;
+  }
+  fd.oninput = () => { state.footerDate = fd.value; syncDateText(); };
+  document.getElementById('clearFooterDate').onclick = () => {
+    state.footerDate = '';
+    fd.value = '';
+    syncDateText();
+    fd.focus();
+  };
+  const ed = document.getElementById('expiryDate');
+  ed.oninput = () => { state.expiryDate = ed.value; syncExpiryPrintLine(); };
+  document.getElementById('clearExpiry').onclick = () => {
+    state.expiryDate = '';
+    ed.value = '';
+    syncExpiryPrintLine();
+    ed.focus();
+  };
+  syncDateText();
+  syncExpiryPrintLine();
+
+  // 客户名称可编辑（标题中段）：单行、粘贴纯文本，实时同步到复制文本与弹窗标题
+  const custEl = document.querySelector('header h1.main-title .customer-name');
+  if (custEl) {
+    custEl.addEventListener('input', () => {
+      state.customerName = custEl.textContent.replace(/\s+/g, ' ').trim();
+    });
+    custEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); custEl.blur(); }
+    });
+    custEl.addEventListener('paste', e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s+/g, ' ').trim();
+      document.execCommand('insertText', false, text);
+    });
+  }
+
+  // 节日特惠表头标题下拉：同步屏幕表头文字副本 + 状态
+  const pt = document.getElementById('promoTitle');
+  if (pt) {
+    pt.onchange = () => {
+      state.promoTitle = pt.value;
+      syncPromoTitle();
+      // 切换特惠标题后：清空旧勾选，按当前原价自动勾选赠送时长 + 最划算满减
+      state.plans.forEach(p => { p.promo = ''; });
+      autoFillAll();
+      render();  // 标题切换为「节日特惠」时隐藏赠送/满减，切回其他标题时恢复显示
+    };
+  }
+}
+
+/* 表头标题：select 与打印文字副本保持同步 */
+function syncPromoTitle(){
+  const pt = document.getElementById('promoTitle');
+  const txt = document.querySelector('.promo-title-text');
+  const v = state.promoTitle || '节日特惠';
+  if (pt) pt.value = v;
+  if (txt) txt.textContent = v;
+}
+
+/* ================= 启动 ================= */
+bindBase();
+// 浏览器可能恢复上次的表单选择（如用户数变 2），启动时强制对齐 DOM 与默认状态
+document.getElementById('productName').value = state.productName;
+document.getElementById('productModule').value = state.productModule;
+document.getElementById('users').value = String(state.users);
+document.getElementById('accounts').value = String(state.accounts);
+document.getElementById('unitPrice').value = state.unitPrice;
+syncJdyOptions();
+// 选项重建后再回写一次，确保用户数/账套数严格为默认值
+document.getElementById('users').value = String(state.users);
+document.getElementById('accounts').value = String(state.accounts);
+applyAutoPrice();
+syncModuleOptions();
+syncModuleWidth();
+syncPromoTitle();
+autoFillAll();
+render();
+
+/* ================= 移动端：自定义下拉面板（整行点选，无需点中小圆圈） ================= */
+(function(){
+  const isTouch = window.matchMedia
+    && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!isTouch) return; // 桌面端保持原生下拉
+
+  /* 给页面里所有 select 套上包裹层（接管点击区域） */
+  window.wrapSelects = function(){
+    document.querySelectorAll('select').forEach(sel => {
+      if (sel.closest('.pick-wrap')) return;
+      const w = document.createElement('span');
+      w.className = 'pick-wrap';
+      sel.parentNode.insertBefore(w, sel);
+      w.appendChild(sel);
+    });
+  };
+
+  /* 底部弹出面板 */
+  const mask = document.createElement('div');
+  mask.className = 'pick-mask';
+  mask.innerHTML =
+    '<div class="pick-panel" role="dialog">' +
+      '<div class="pick-head"><span id="pickTitle">请选择</span>' +
+      '<button class="pick-x" id="pickClose" title="关闭">✕</button></div>' +
+      '<div class="pick-list" id="pickList"></div>' +
+    '</div>';
+  document.body.appendChild(mask);
+
+  let curSel = null;
+
+  function openPicker(sel){
+    curSel = sel;
+    // 标题：优先取字段 label，节日特惠列取列名
+    const field = sel.closest('.field');
+    const lab = field ? field.querySelector('label') : null;
+    document.getElementById('pickTitle').textContent =
+      lab ? lab.childNodes[0].textContent.trim()
+          : (sel.classList.contains('promo-select') || sel.id === 'promoTitle' ? '节日特惠' : '请选择');
+    const list = document.getElementById('pickList');
+    list.innerHTML = Array.from(sel.options).map((o, i) => {
+      const on = o.value === sel.value;
+      return '<div class="pick-opt' + (on ? ' on' : '') + '" data-i="' + i + '">' +
+             '<span>' + esc(o.textContent) + '</span>' +
+             (on ? '<span class="tick">✓</span>' : '') + '</div>';
+    }).join('');
+    mask.classList.add('show');
+    // 重置列表滚动位置
+    const cur = list.querySelector('.pick-opt.on');
+    if (cur) list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2);
+    else list.scrollTop = 0;
+  }
+
+  function closePicker(){
+    mask.classList.remove('show');
+    curSel = null;
+  }
+
+  document.addEventListener('click', e => {
+    // 点到下拉框区域（select 已 pointer-events:none，点击落在包裹层）
+    const wrap = e.target.closest && e.target.closest('.pick-wrap');
+    if (wrap) {
+      const sel = wrap.querySelector('select');
+      if (sel) { openPicker(sel); return; }
+    }
+    // 点到某个选项
+    const opt = e.target.closest && e.target.closest('.pick-opt');
+    if (opt && curSel) {
+      const o = curSel.options[+opt.dataset.i];
+      if (o) {
+        curSel.value = o.value;
+        curSel.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+      closePicker();
+      return;
+    }
+    // 关闭
+    if (e.target === mask || (e.target.closest && e.target.closest('.pick-x'))) closePicker();
+  });
+})();
+
+if (window.wrapSelects) wrapSelects();
+
+/* ================= 多选面板：DOM 与事件（一次绑定，动态行自动生效） ================= */
+(function(){
+  const mask = document.createElement('div');
+  mask.className = 'pick-mask multi';
+  mask.id = 'multiMask';
+  mask.innerHTML =
+    '<div class="pick-panel" role="dialog">' +
+      '<div class="pick-head"><span id="multiTitle">节日特惠（可多选）</span>' +
+      '<button class="pick-x" id="multiClose" title="关闭">✕</button></div>' +
+      '<div class="pick-list" id="multiList"></div>' +
+      '<div class="pick-foot">' +
+        '<button id="multiClear">清空</button>' +
+        '<button id="multiOk" class="primary">确定</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(mask);
+
+  document.addEventListener('click', e => {
+    // 点击节日特惠按钮：未选择时自动应用最划算满减（免点确定）；已有时打开面板调整
+    const btn = e.target.closest && e.target.closest('.promo-btn');
+    if (btn) {
+      const i = +btn.dataset.promo;
+      if (!(state.plans[i].promo || '').trim()) autoApplyBest(i);
+      else openMultiPicker(i);
+      return;
+    }
+    // 勾选/取消选项
+    const opt = e.target.closest && e.target.closest('#multiList .pick-opt');
+    if (opt) {
+      const v = opt.dataset.v;
+      if (__multiSet.has(v)) __multiSet.delete(v); else __multiSet.add(v);
+      opt.classList.toggle('on', __multiSet.has(v));
+      return;
+    }
+    // 清空
+    if (e.target.id === 'multiClear') {
+      __multiSet.clear();
+      document.querySelectorAll('#multiList .pick-opt.on').forEach(el => el.classList.remove('on'));
+      return;
+    }
+    // 确定
+    if (e.target.id === 'multiOk') { applyMulti(); return; }
+    // 关闭
+    if (e.target.id === 'multiClose' || e.target.id === 'multiMask') {
+      mask.classList.remove('show');
+    }
+  });
+})();
+</script><div class="pick-mask multi" id="multiMask"><div class="pick-panel" role="dialog"><div class="pick-head"><span id="multiTitle">节日特惠（可多选）</span><button class="pick-x" id="multiClose" title="关闭">✕</button></div><div class="pick-list" id="multiList"></div><div class="pick-foot"><button id="multiClear">清空</button><button id="multiOk" class="primary">确定</button></div></div></div><div class="pick-mask multi" id="multiMask" data-page-node-id="S8esyhIy6Edia223OyLyjn"><div class="pick-panel" role="dialog" data-page-node-id="HbjdHeYZ8TGdoBJ7xDhULH"><div class="pick-head" data-page-node-id="I0WbhGJQE3xVyZVqw9L0Fm"><span id="multiTitle" data-page-node-id="UhGgncf7Knss9uZpjBDtKc"><!--pnid:YhBh5eupEr0LmlqgEOKqhS-->节日特惠（可多选）</span><button class="pick-x" id="multiClose" title="关闭" data-page-node-id="JItZEJ1cJLGuoBZA7Av6cT"><!--pnid:fQLrPCZaUrIDvRt3tyaXie-->✕</button></div><div class="pick-list" id="multiList" data-page-node-id="BTcrldZcQ2ptqpoThtIL5y"></div><div class="pick-foot" data-page-node-id="t0JhLM4oTsXPiDmG8XdlaT"><button id="multiClear" data-page-node-id="o3hXvoGATr93bWUA8502iS"><!--pnid:qq4N3T2B0u97n1mG4dXGfI-->清空</button><button id="multiOk" class="primary" data-page-node-id="z0lefWtBy4GS2q09Y8CcDJ"><!--pnid:HVc4q9hbiAbZq84wrbaYi6-->确定</button></div></div></div><!--pnid:2MNtvDlC77s0c5WYcQ3ZjH-->
+</body></html>
